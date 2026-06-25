@@ -89,6 +89,7 @@ class StatusMapperPlugin extends MantisPlugin {
         }
 
         $p_output = $this->strip_history_rows( $p_output, $t_label_map );
+        $p_output = $this->strip_select_options( $p_output, $t_label_map );
         return $this->replace_labels( $p_output, $t_label_map );
     }
 
@@ -196,6 +197,24 @@ class StatusMapperPlugin extends MantisPlugin {
         // The first 3 may contain nested HTML (e.g. <a> for the user link).
         return preg_replace(
             '~<tr>(?:\s*<td[^>]*>.*?</td>){3}\s*<td[^>]*>[^<]*(?:' . $t_alt . ')[^<]*</td>\s*</tr>~si',
+            '',
+            $p_html
+        );
+    }
+
+    private function strip_select_options( $p_html, array $p_label_map ) {
+        $t_quoted = array();
+        foreach ( array_keys( $p_label_map ) as $t_label ) {
+            $t_enc = htmlspecialchars( $t_label, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+            $t_quoted[] = preg_quote( $t_enc, '~' );
+            if ( $t_enc !== $t_label ) {
+                $t_quoted[] = preg_quote( $t_label, '~' );
+            }
+        }
+        $t_alt = implode( '|', array_unique( $t_quoted ) );
+
+        return preg_replace(
+            '~<option[^>]*>\s*(?:' . $t_alt . ')\s*</option>~i',
             '',
             $p_html
         );
