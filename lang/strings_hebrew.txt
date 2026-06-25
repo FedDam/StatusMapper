@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'מציג סטטוסים חיצוניים למשתמשים מתחת לסף המינימלי במקום סטטוסים פנימיים.';
+$s_plugin_StatusMapper_mappings_title      = 'מיפויי סטטוס פעילים';
+$s_plugin_StatusMapper_no_mappings         = 'לא הוגדרו מיפויים עדיין.';
+$s_plugin_StatusMapper_col_project         = 'פרויקט';
+$s_plugin_StatusMapper_col_internal_status = 'סטטוס פנימי (גלוי למפתחים)';
+$s_plugin_StatusMapper_col_external_status = 'סטטוס חיצוני (גלוי למשתמשים מתחת לסף)';
+$s_plugin_StatusMapper_col_threshold       = 'סף מינימלי';
+$s_plugin_StatusMapper_col_actions         = 'פעולות';
+$s_plugin_StatusMapper_all_projects        = '— כל הפרויקטים —';
+$s_plugin_StatusMapper_add_mapping_title   = 'הוסף מיפוי חדש';
+$s_plugin_StatusMapper_add_mapping         = 'הוסף מיפוי';
+$s_plugin_StatusMapper_edit_mapping_title  = 'ערוך מיפוי';
+$s_plugin_StatusMapper_edit                = 'ערוך';
+$s_plugin_StatusMapper_save_mapping        = 'שמור';
+$s_plugin_StatusMapper_cancel              = 'ביטול';
+$s_plugin_StatusMapper_delete              = 'מחק';
+$s_plugin_StatusMapper_confirm_delete      = 'האם אתה בטוח שברצונך למחוק מיפוי זה?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'מיפוי לסטטוס זה כבר קיים עבור הפרויקט שנבחר.';
+$s_plugin_StatusMapper_sidebar_link        = 'מיפוי סטטוס';

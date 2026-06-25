@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Відображає зовнішні статуси для користувачів нижче мінімального порогу замість внутрішніх.';
+$s_plugin_StatusMapper_mappings_title      = 'Активні зіставлення статусів';
+$s_plugin_StatusMapper_no_mappings         = 'Зіставлення не налаштовані.';
+$s_plugin_StatusMapper_col_project         = 'Проект';
+$s_plugin_StatusMapper_col_internal_status = 'Внутрішній статус (видимий розробникам)';
+$s_plugin_StatusMapper_col_external_status = 'Зовнішній статус (видимий користувачам нижче порогу)';
+$s_plugin_StatusMapper_col_threshold       = 'Мінімальний поріг';
+$s_plugin_StatusMapper_col_actions         = 'Дії';
+$s_plugin_StatusMapper_all_projects        = '— Усі проекти —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Додати нове зіставлення';
+$s_plugin_StatusMapper_add_mapping         = 'Додати зіставлення';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Редагувати зіставлення';
+$s_plugin_StatusMapper_edit                = 'Редагувати';
+$s_plugin_StatusMapper_save_mapping        = 'Зберегти';
+$s_plugin_StatusMapper_cancel              = 'Скасувати';
+$s_plugin_StatusMapper_delete              = 'Видалити';
+$s_plugin_StatusMapper_confirm_delete      = 'Ви впевнені, що хочете видалити це зіставлення?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Зіставлення для цього статусу вже існує у вибраному проекті.';
+$s_plugin_StatusMapper_sidebar_link        = 'Зіставлення статусів';

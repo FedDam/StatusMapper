@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Zobrazuje externé stavy používateľom pod minimálnou hranicou namiesto interných stavov.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktívne mapovania stavov';
+$s_plugin_StatusMapper_no_mappings         = 'Žiadne mapovania nie sú nakonfigurované.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Interný stav (viditeľný pre vývojárov)';
+$s_plugin_StatusMapper_col_external_status = 'Externý stav (viditeľný pre používateľov pod hranicou)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimálna hranica';
+$s_plugin_StatusMapper_col_actions         = 'Akcie';
+$s_plugin_StatusMapper_all_projects        = '— Všetky projekty —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Pridať nové mapovanie';
+$s_plugin_StatusMapper_add_mapping         = 'Pridať mapovanie';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Upraviť mapovanie';
+$s_plugin_StatusMapper_edit                = 'Upraviť';
+$s_plugin_StatusMapper_save_mapping        = 'Uložiť';
+$s_plugin_StatusMapper_cancel              = 'Zrušiť';
+$s_plugin_StatusMapper_delete              = 'Zmazať';
+$s_plugin_StatusMapper_confirm_delete      = 'Naozaj chcete zmazať toto mapovanie?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Mapovanie pre tento stav už existuje pre vybraný projekt.';
+$s_plugin_StatusMapper_sidebar_link        = 'Mapovanie stavov';

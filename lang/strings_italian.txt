@@ -1,0 +1,21 @@
+<?php
+$s_plugin_StatusMapper_plugin_name         = 'StatusMapper';
+$s_plugin_StatusMapper_plugin_description  = 'Mostra stati esterni agli utenti con la soglia minima al posto degli stati interni.';
+$s_plugin_StatusMapper_mappings_title      = 'Mappature stati attive';
+$s_plugin_StatusMapper_no_mappings         = 'Nessuna mappatura configurata.';
+$s_plugin_StatusMapper_col_project         = 'Progetto';
+$s_plugin_StatusMapper_col_internal_status = 'Stato interno (visibile agli sviluppatori)';
+$s_plugin_StatusMapper_col_external_status = 'Stato esterno (visibile agli utenti con soglia minima)';
+$s_plugin_StatusMapper_col_threshold       = 'Soglia minima';
+$s_plugin_StatusMapper_col_actions         = 'Azioni';
+$s_plugin_StatusMapper_all_projects        = '— Tutti i progetti —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Aggiungi nuova mappatura';
+$s_plugin_StatusMapper_add_mapping         = 'Aggiungi mappatura';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Modifica mappatura';
+$s_plugin_StatusMapper_edit                = 'Modifica';
+$s_plugin_StatusMapper_save_mapping        = 'Salva';
+$s_plugin_StatusMapper_cancel              = 'Annulla';
+$s_plugin_StatusMapper_delete              = 'Elimina';
+$s_plugin_StatusMapper_confirm_delete      = 'Sei sicuro di voler eliminare questa mappatura?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Esiste già una mappatura per questo stato in questo progetto.';
+$s_plugin_StatusMapper_sidebar_link        = 'Mappatura Stati';

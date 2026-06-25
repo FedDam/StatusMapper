@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'يعرض الحالات الخارجية للمستخدمين أقل من الحد الأدنى بدلاً من الحالات الداخلية.';
+$s_plugin_StatusMapper_mappings_title      = 'تعيينات الحالة النشطة';
+$s_plugin_StatusMapper_no_mappings         = 'لم يتم تكوين أي تعيينات بعد.';
+$s_plugin_StatusMapper_col_project         = 'المشروع';
+$s_plugin_StatusMapper_col_internal_status = 'الحالة الداخلية (مرئية للمطورين)';
+$s_plugin_StatusMapper_col_external_status = 'الحالة الخارجية (مرئية للمستخدمين دون الحد)';
+$s_plugin_StatusMapper_col_threshold       = 'الحد الأدنى';
+$s_plugin_StatusMapper_col_actions         = 'الإجراءات';
+$s_plugin_StatusMapper_all_projects        = '— جميع المشاريع —';
+$s_plugin_StatusMapper_add_mapping_title   = 'إضافة تعيين جديد';
+$s_plugin_StatusMapper_add_mapping         = 'إضافة تعيين';
+$s_plugin_StatusMapper_edit_mapping_title  = 'تعديل التعيين';
+$s_plugin_StatusMapper_edit                = 'تعديل';
+$s_plugin_StatusMapper_save_mapping        = 'حفظ';
+$s_plugin_StatusMapper_cancel              = 'إلغاء';
+$s_plugin_StatusMapper_delete              = 'حذف';
+$s_plugin_StatusMapper_confirm_delete      = 'هل أنت متأكد من رغبتك في حذف هذا التعيين؟';
+$s_plugin_StatusMapper_duplicate_mapping   = 'يوجد بالفعل تعيين لهذه الحالة في المشروع المحدد.';
+$s_plugin_StatusMapper_sidebar_link        = 'تعيين الحالة';

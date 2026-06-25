@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Külső állapotokat jelenít meg a minimális küszöb alatti felhasználóknak a belső állapotok helyett.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktív állapot-leképezések';
+$s_plugin_StatusMapper_no_mappings         = 'Még nincs leképezés konfigurálva.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Belső állapot (fejlesztők számára látható)';
+$s_plugin_StatusMapper_col_external_status = 'Külső állapot (küszöb alatti felhasználók számára látható)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimális küszöb';
+$s_plugin_StatusMapper_col_actions         = 'Műveletek';
+$s_plugin_StatusMapper_all_projects        = '— Minden projekt —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Új leképezés hozzáadása';
+$s_plugin_StatusMapper_add_mapping         = 'Leképezés hozzáadása';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Leképezés szerkesztése';
+$s_plugin_StatusMapper_edit                = 'Szerkesztés';
+$s_plugin_StatusMapper_save_mapping        = 'Mentés';
+$s_plugin_StatusMapper_cancel              = 'Mégse';
+$s_plugin_StatusMapper_delete              = 'Törlés';
+$s_plugin_StatusMapper_confirm_delete      = 'Biztosan törölni kívánja ezt a leképezést?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Ehhez az állapothoz már létezik leképezés a kiválasztott projektben.';
+$s_plugin_StatusMapper_sidebar_link        = 'Állapot-leképezés';

@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = '向低于最低阈值的用户显示外部状态而不是内部状态。';
+$s_plugin_StatusMapper_mappings_title      = '活动状态映射';
+$s_plugin_StatusMapper_no_mappings         = '尚未配置任何映射。';
+$s_plugin_StatusMapper_col_project         = '项目';
+$s_plugin_StatusMapper_col_internal_status = '内部状态（开发人员可见）';
+$s_plugin_StatusMapper_col_external_status = '外部状态（阈值以下用户可见）';
+$s_plugin_StatusMapper_col_threshold       = '最低阈值';
+$s_plugin_StatusMapper_col_actions         = '操作';
+$s_plugin_StatusMapper_all_projects        = '— 所有项目 —';
+$s_plugin_StatusMapper_add_mapping_title   = '添加新映射';
+$s_plugin_StatusMapper_add_mapping         = '添加映射';
+$s_plugin_StatusMapper_edit_mapping_title  = '编辑映射';
+$s_plugin_StatusMapper_edit                = '编辑';
+$s_plugin_StatusMapper_save_mapping        = '保存';
+$s_plugin_StatusMapper_cancel              = '取消';
+$s_plugin_StatusMapper_delete              = '删除';
+$s_plugin_StatusMapper_confirm_delete      = '确定要删除此映射吗？';
+$s_plugin_StatusMapper_duplicate_mapping   = '所选项目中该状态的映射已存在。';
+$s_plugin_StatusMapper_sidebar_link        = '状态映射';

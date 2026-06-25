@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Prikazuje zunanje statuse uporabnikom pod minimalnim pragom namesto notranjih statusov.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktivna preslikavanja statusov';
+$s_plugin_StatusMapper_no_mappings         = 'Ni konfiguriranih preslikavanj.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Notranji status (viden razvijalcem)';
+$s_plugin_StatusMapper_col_external_status = 'Zunanji status (viden uporabnikom pod pragom)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimalni prag';
+$s_plugin_StatusMapper_col_actions         = 'Dejanja';
+$s_plugin_StatusMapper_all_projects        = '— Vsi projekti —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Dodaj novo preslikavanje';
+$s_plugin_StatusMapper_add_mapping         = 'Dodaj preslikavanje';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Uredi preslikavanje';
+$s_plugin_StatusMapper_edit                = 'Uredi';
+$s_plugin_StatusMapper_save_mapping        = 'Shrani';
+$s_plugin_StatusMapper_cancel              = 'Prekliči';
+$s_plugin_StatusMapper_delete              = 'Izbriši';
+$s_plugin_StatusMapper_confirm_delete      = 'Ali ste prepričani, da želite izbrisati to preslikavanje?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Preslikavanje za ta status že obstaja za izbrani projekt.';
+$s_plugin_StatusMapper_sidebar_link        = 'Preslikavanje statusov';

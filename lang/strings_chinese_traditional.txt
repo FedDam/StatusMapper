@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = '向低於最低閾值的使用者顯示外部狀態而不是內部狀態。';
+$s_plugin_StatusMapper_mappings_title      = '活動狀態映射';
+$s_plugin_StatusMapper_no_mappings         = '尚未設定任何映射。';
+$s_plugin_StatusMapper_col_project         = '專案';
+$s_plugin_StatusMapper_col_internal_status = '內部狀態（開發人員可見）';
+$s_plugin_StatusMapper_col_external_status = '外部狀態（閾值以下使用者可見）';
+$s_plugin_StatusMapper_col_threshold       = '最低閾值';
+$s_plugin_StatusMapper_col_actions         = '操作';
+$s_plugin_StatusMapper_all_projects        = '— 所有專案 —';
+$s_plugin_StatusMapper_add_mapping_title   = '新增映射';
+$s_plugin_StatusMapper_add_mapping         = '新增映射';
+$s_plugin_StatusMapper_edit_mapping_title  = '編輯映射';
+$s_plugin_StatusMapper_edit                = '編輯';
+$s_plugin_StatusMapper_save_mapping        = '儲存';
+$s_plugin_StatusMapper_cancel              = '取消';
+$s_plugin_StatusMapper_delete              = '刪除';
+$s_plugin_StatusMapper_confirm_delete      = '確定要刪除此映射嗎？';
+$s_plugin_StatusMapper_duplicate_mapping   = '所選專案中該狀態的映射已存在。';
+$s_plugin_StatusMapper_sidebar_link        = '狀態映射';

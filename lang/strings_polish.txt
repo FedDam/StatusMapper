@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Wyświetla zewnętrzne statusy użytkownikom poniżej minimalnego progu zamiast wewnętrznych.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktywne mapowania statusów';
+$s_plugin_StatusMapper_no_mappings         = 'Brak skonfigurowanych mapowań.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Status wewnętrzny (widoczny dla programistów)';
+$s_plugin_StatusMapper_col_external_status = 'Status zewnętrzny (widoczny dla użytkowników poniżej progu)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimalny próg';
+$s_plugin_StatusMapper_col_actions         = 'Akcje';
+$s_plugin_StatusMapper_all_projects        = '— Wszystkie projekty —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Dodaj nowe mapowanie';
+$s_plugin_StatusMapper_add_mapping         = 'Dodaj mapowanie';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Edytuj mapowanie';
+$s_plugin_StatusMapper_edit                = 'Edytuj';
+$s_plugin_StatusMapper_save_mapping        = 'Zapisz';
+$s_plugin_StatusMapper_cancel              = 'Anuluj';
+$s_plugin_StatusMapper_delete              = 'Usuń';
+$s_plugin_StatusMapper_confirm_delete      = 'Czy na pewno chcesz usunąć to mapowanie?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Mapowanie dla tego statusu już istnieje w wybranym projekcie.';
+$s_plugin_StatusMapper_sidebar_link        = 'Mapowanie statusów';

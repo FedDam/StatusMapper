@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Toont externe statussen aan gebruikers onder de minimumdrempel in plaats van interne statussen.';
+$s_plugin_StatusMapper_mappings_title      = 'Actieve statusmappings';
+$s_plugin_StatusMapper_no_mappings         = 'Nog geen mappings geconfigureerd.';
+$s_plugin_StatusMapper_col_project         = 'Project';
+$s_plugin_StatusMapper_col_internal_status = 'Interne status (zichtbaar voor ontwikkelaars)';
+$s_plugin_StatusMapper_col_external_status = 'Externe status (zichtbaar voor gebruikers onder de drempel)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimumdrempel';
+$s_plugin_StatusMapper_col_actions         = 'Acties';
+$s_plugin_StatusMapper_all_projects        = '— Alle projecten —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Nieuwe mapping toevoegen';
+$s_plugin_StatusMapper_add_mapping         = 'Mapping toevoegen';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Mapping bewerken';
+$s_plugin_StatusMapper_edit                = 'Bewerken';
+$s_plugin_StatusMapper_save_mapping        = 'Opslaan';
+$s_plugin_StatusMapper_cancel              = 'Annuleren';
+$s_plugin_StatusMapper_delete              = 'Verwijderen';
+$s_plugin_StatusMapper_confirm_delete      = 'Weet u zeker dat u deze mapping wilt verwijderen?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Er bestaat al een mapping voor deze status in het geselecteerde project.';
+$s_plugin_StatusMapper_sidebar_link        = 'Statusmapping';

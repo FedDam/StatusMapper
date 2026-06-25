@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = '최소 임계값 이하의 사용자에게 내부 상태 대신 외부 상태를 표시합니다.';
+$s_plugin_StatusMapper_mappings_title      = '활성 상태 매핑';
+$s_plugin_StatusMapper_no_mappings         = '구성된 매핑이 없습니다.';
+$s_plugin_StatusMapper_col_project         = '프로젝트';
+$s_plugin_StatusMapper_col_internal_status = '내부 상태 (개발자에게 표시)';
+$s_plugin_StatusMapper_col_external_status = '외부 상태 (임계값 이하 사용자에게 표시)';
+$s_plugin_StatusMapper_col_threshold       = '최소 임계값';
+$s_plugin_StatusMapper_col_actions         = '작업';
+$s_plugin_StatusMapper_all_projects        = '— 모든 프로젝트 —';
+$s_plugin_StatusMapper_add_mapping_title   = '새 매핑 추가';
+$s_plugin_StatusMapper_add_mapping         = '매핑 추가';
+$s_plugin_StatusMapper_edit_mapping_title  = '매핑 편집';
+$s_plugin_StatusMapper_edit                = '편집';
+$s_plugin_StatusMapper_save_mapping        = '저장';
+$s_plugin_StatusMapper_cancel              = '취소';
+$s_plugin_StatusMapper_delete              = '삭제';
+$s_plugin_StatusMapper_confirm_delete      = '이 매핑을 삭제하시겠습니까?';
+$s_plugin_StatusMapper_duplicate_mapping   = '선택한 프로젝트에 이 상태에 대한 매핑이 이미 있습니다.';
+$s_plugin_StatusMapper_sidebar_link        = '상태 매핑';

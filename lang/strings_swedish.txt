@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Visar externa statusar för användare under minimumtröskeln istället för interna statusar.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktiva statusmappningar';
+$s_plugin_StatusMapper_no_mappings         = 'Inga mappningar konfigurerade ännu.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Intern status (synlig för utvecklare)';
+$s_plugin_StatusMapper_col_external_status = 'Extern status (synlig för användare under tröskeln)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimumtröskel';
+$s_plugin_StatusMapper_col_actions         = 'Åtgärder';
+$s_plugin_StatusMapper_all_projects        = '— Alla projekt —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Lägg till ny mappning';
+$s_plugin_StatusMapper_add_mapping         = 'Lägg till mappning';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Redigera mappning';
+$s_plugin_StatusMapper_edit                = 'Redigera';
+$s_plugin_StatusMapper_save_mapping        = 'Spara';
+$s_plugin_StatusMapper_cancel              = 'Avbryt';
+$s_plugin_StatusMapper_delete              = 'Ta bort';
+$s_plugin_StatusMapper_confirm_delete      = 'Är du säker på att du vill ta bort denna mappning?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'En mappning för denna status finns redan för det valda projektet.';
+$s_plugin_StatusMapper_sidebar_link        = 'Statusmappning';

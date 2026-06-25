@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Отображает внешние статусы пользователям ниже минимального порога вместо внутренних.';
+$s_plugin_StatusMapper_mappings_title      = 'Активные сопоставления статусов';
+$s_plugin_StatusMapper_no_mappings         = 'Сопоставления не настроены.';
+$s_plugin_StatusMapper_col_project         = 'Проект';
+$s_plugin_StatusMapper_col_internal_status = 'Внутренний статус (виден разработчикам)';
+$s_plugin_StatusMapper_col_external_status = 'Внешний статус (виден пользователям ниже порога)';
+$s_plugin_StatusMapper_col_threshold       = 'Минимальный порог';
+$s_plugin_StatusMapper_col_actions         = 'Действия';
+$s_plugin_StatusMapper_all_projects        = '— Все проекты —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Добавить новое сопоставление';
+$s_plugin_StatusMapper_add_mapping         = 'Добавить сопоставление';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Редактировать сопоставление';
+$s_plugin_StatusMapper_edit                = 'Редактировать';
+$s_plugin_StatusMapper_save_mapping        = 'Сохранить';
+$s_plugin_StatusMapper_cancel              = 'Отмена';
+$s_plugin_StatusMapper_delete              = 'Удалить';
+$s_plugin_StatusMapper_confirm_delete      = 'Вы уверены, что хотите удалить это сопоставление?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Сопоставление для этого статуса уже существует в выбранном проекте.';
+$s_plugin_StatusMapper_sidebar_link        = 'Сопоставление статусов';

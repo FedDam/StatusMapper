@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Rāda ārējos statusus lietotājiem zem minimālā sliekšņa, nevis iekšējos statusus.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktīvie statusa kartējumi';
+$s_plugin_StatusMapper_no_mappings         = 'Nav konfigurētu kartējumu.';
+$s_plugin_StatusMapper_col_project         = 'Projekts';
+$s_plugin_StatusMapper_col_internal_status = 'Iekšējais statuss (redzams izstrādātājiem)';
+$s_plugin_StatusMapper_col_external_status = 'Ārējais statuss (redzams lietotājiem zem sliekšņa)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimālais slieksnis';
+$s_plugin_StatusMapper_col_actions         = 'Darbības';
+$s_plugin_StatusMapper_all_projects        = '— Visi projekti —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Pievienot jaunu kartējumu';
+$s_plugin_StatusMapper_add_mapping         = 'Pievienot kartējumu';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Rediģēt kartējumu';
+$s_plugin_StatusMapper_edit                = 'Rediģēt';
+$s_plugin_StatusMapper_save_mapping        = 'Saglabāt';
+$s_plugin_StatusMapper_cancel              = 'Atcelt';
+$s_plugin_StatusMapper_delete              = 'Dzēst';
+$s_plugin_StatusMapper_confirm_delete      = 'Vai tiešām vēlaties dzēst šo kartējumu?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Kartējums šim statusam izvēlētajā projektā jau pastāv.';
+$s_plugin_StatusMapper_sidebar_link        = 'Statusa kartēšana';

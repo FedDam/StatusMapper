@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = '最小しきい値以下のユーザーに内部ステータスの代わりに外部ステータスを表示します。';
+$s_plugin_StatusMapper_mappings_title      = 'アクティブなステータスマッピング';
+$s_plugin_StatusMapper_no_mappings         = 'マッピングが設定されていません。';
+$s_plugin_StatusMapper_col_project         = 'プロジェクト';
+$s_plugin_StatusMapper_col_internal_status = '内部ステータス（開発者に表示）';
+$s_plugin_StatusMapper_col_external_status = '外部ステータス（しきい値以下のユーザーに表示）';
+$s_plugin_StatusMapper_col_threshold       = '最小しきい値';
+$s_plugin_StatusMapper_col_actions         = '操作';
+$s_plugin_StatusMapper_all_projects        = '— すべてのプロジェクト —';
+$s_plugin_StatusMapper_add_mapping_title   = '新しいマッピングを追加';
+$s_plugin_StatusMapper_add_mapping         = 'マッピングを追加';
+$s_plugin_StatusMapper_edit_mapping_title  = 'マッピングを編集';
+$s_plugin_StatusMapper_edit                = '編集';
+$s_plugin_StatusMapper_save_mapping        = '保存';
+$s_plugin_StatusMapper_cancel              = 'キャンセル';
+$s_plugin_StatusMapper_delete              = '削除';
+$s_plugin_StatusMapper_confirm_delete      = 'このマッピングを削除してもよろしいですか？';
+$s_plugin_StatusMapper_duplicate_mapping   = '選択したプロジェクトのこのステータスのマッピングは既に存在します。';
+$s_plugin_StatusMapper_sidebar_link        = 'ステータスマッピング';

@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Hiển thị trạng thái bên ngoài cho người dùng dưới ngưỡng tối thiểu thay vì trạng thái nội bộ.';
+$s_plugin_StatusMapper_mappings_title      = 'Ánh xạ trạng thái đang hoạt động';
+$s_plugin_StatusMapper_no_mappings         = 'Chưa có ánh xạ nào được cấu hình.';
+$s_plugin_StatusMapper_col_project         = 'Dự án';
+$s_plugin_StatusMapper_col_internal_status = 'Trạng thái nội bộ (hiển thị cho nhà phát triển)';
+$s_plugin_StatusMapper_col_external_status = 'Trạng thái bên ngoài (hiển thị cho người dùng dưới ngưỡng)';
+$s_plugin_StatusMapper_col_threshold       = 'Ngưỡng tối thiểu';
+$s_plugin_StatusMapper_col_actions         = 'Hành động';
+$s_plugin_StatusMapper_all_projects        = '— Tất cả các dự án —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Thêm ánh xạ mới';
+$s_plugin_StatusMapper_add_mapping         = 'Thêm ánh xạ';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Chỉnh sửa ánh xạ';
+$s_plugin_StatusMapper_edit                = 'Chỉnh sửa';
+$s_plugin_StatusMapper_save_mapping        = 'Lưu';
+$s_plugin_StatusMapper_cancel              = 'Hủy';
+$s_plugin_StatusMapper_delete              = 'Xóa';
+$s_plugin_StatusMapper_confirm_delete      = 'Bạn có chắc chắn muốn xóa ánh xạ này không?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Đã có ánh xạ cho trạng thái này trong dự án được chọn.';
+$s_plugin_StatusMapper_sidebar_link        = 'Ánh xạ trạng thái';

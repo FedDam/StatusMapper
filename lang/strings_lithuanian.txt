@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Rodo išorines būsenas žemiau minimalaus slenksčio esantiems vartotojams vietoj vidinių.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktyvūs būsenų susiejimai';
+$s_plugin_StatusMapper_no_mappings         = 'Susiesimai nesukonfigūruoti.';
+$s_plugin_StatusMapper_col_project         = 'Projektas';
+$s_plugin_StatusMapper_col_internal_status = 'Vidinė būsena (matoma kūrėjams)';
+$s_plugin_StatusMapper_col_external_status = 'Išorinė būsena (matoma vartotojams žemiau slenksčio)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimalus slenkstis';
+$s_plugin_StatusMapper_col_actions         = 'Veiksmai';
+$s_plugin_StatusMapper_all_projects        = '— Visi projektai —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Pridėti naują susiejimą';
+$s_plugin_StatusMapper_add_mapping         = 'Pridėti susiejimą';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Redaguoti susiejimą';
+$s_plugin_StatusMapper_edit                = 'Redaguoti';
+$s_plugin_StatusMapper_save_mapping        = 'Išsaugoti';
+$s_plugin_StatusMapper_cancel              = 'Atšaukti';
+$s_plugin_StatusMapper_delete              = 'Ištrinti';
+$s_plugin_StatusMapper_confirm_delete      = 'Ar tikrai norite ištrinti šį susiejimą?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Susiejimas šiai būsenai pasirinktame projekte jau egzistuoja.';
+$s_plugin_StatusMapper_sidebar_link        = 'Būsenų susiejimai';

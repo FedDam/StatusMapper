@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Viser eksterne statusser til brugere under minimumstærsklen i stedet for interne statusser.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktive statusmapninger';
+$s_plugin_StatusMapper_no_mappings         = 'Ingen mapninger konfigureret endnu.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Intern status (synlig for udviklere)';
+$s_plugin_StatusMapper_col_external_status = 'Ekstern status (synlig for brugere under tærsklen)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimumstærskel';
+$s_plugin_StatusMapper_col_actions         = 'Handlinger';
+$s_plugin_StatusMapper_all_projects        = '— Alle projekter —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Tilføj ny mapning';
+$s_plugin_StatusMapper_add_mapping         = 'Tilføj mapning';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Rediger mapning';
+$s_plugin_StatusMapper_edit                = 'Rediger';
+$s_plugin_StatusMapper_save_mapping        = 'Gem';
+$s_plugin_StatusMapper_cancel              = 'Annuller';
+$s_plugin_StatusMapper_delete              = 'Slet';
+$s_plugin_StatusMapper_confirm_delete      = 'Er du sikker på, at du vil slette denne mapning?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'En mapning for denne status findes allerede for det valgte projekt.';
+$s_plugin_StatusMapper_sidebar_link        = 'Statusmapning';

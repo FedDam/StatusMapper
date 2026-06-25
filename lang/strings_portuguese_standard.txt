@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Apresenta estados externos aos utilizadores abaixo do limiar mínimo em vez dos estados internos.';
+$s_plugin_StatusMapper_mappings_title      = 'Mapeamentos de estado ativos';
+$s_plugin_StatusMapper_no_mappings         = 'Nenhum mapeamento configurado ainda.';
+$s_plugin_StatusMapper_col_project         = 'Projeto';
+$s_plugin_StatusMapper_col_internal_status = 'Estado interno (visível para programadores)';
+$s_plugin_StatusMapper_col_external_status = 'Estado externo (visível para utilizadores abaixo do limiar)';
+$s_plugin_StatusMapper_col_threshold       = 'Limiar mínimo';
+$s_plugin_StatusMapper_col_actions         = 'Ações';
+$s_plugin_StatusMapper_all_projects        = '— Todos os projetos —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Adicionar novo mapeamento';
+$s_plugin_StatusMapper_add_mapping         = 'Adicionar mapeamento';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Editar mapeamento';
+$s_plugin_StatusMapper_edit                = 'Editar';
+$s_plugin_StatusMapper_save_mapping        = 'Guardar';
+$s_plugin_StatusMapper_cancel              = 'Cancelar';
+$s_plugin_StatusMapper_delete              = 'Eliminar';
+$s_plugin_StatusMapper_confirm_delete      = 'Tem a certeza de que pretende eliminar este mapeamento?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Já existe um mapeamento para este estado no projeto selecionado.';
+$s_plugin_StatusMapper_sidebar_link        = 'Mapeamento de estados';

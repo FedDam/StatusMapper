@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Näyttää ulkoiset tilat vähimmäiskynnyksen alapuolella oleville käyttäjille sisäisten tilojen sijaan.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktiiviset tilamääritykset';
+$s_plugin_StatusMapper_no_mappings         = 'Ei määrityksiä asetettu.';
+$s_plugin_StatusMapper_col_project         = 'Projekti';
+$s_plugin_StatusMapper_col_internal_status = 'Sisäinen tila (näkyy kehittäjille)';
+$s_plugin_StatusMapper_col_external_status = 'Ulkoinen tila (näkyy kynnyksen alapuolella oleville käyttäjille)';
+$s_plugin_StatusMapper_col_threshold       = 'Vähimmäiskynnys';
+$s_plugin_StatusMapper_col_actions         = 'Toiminnot';
+$s_plugin_StatusMapper_all_projects        = '— Kaikki projektit —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Lisää uusi määritys';
+$s_plugin_StatusMapper_add_mapping         = 'Lisää määritys';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Muokkaa määritystä';
+$s_plugin_StatusMapper_edit                = 'Muokkaa';
+$s_plugin_StatusMapper_save_mapping        = 'Tallenna';
+$s_plugin_StatusMapper_cancel              = 'Peruuta';
+$s_plugin_StatusMapper_delete              = 'Poista';
+$s_plugin_StatusMapper_confirm_delete      = 'Haluatko varmasti poistaa tämän määrityksen?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Tämän tilan määritys on jo olemassa valitulle projektille.';
+$s_plugin_StatusMapper_sidebar_link        = 'Tilamääritys';

@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Показва външни статуси на потребители под минималния праг вместо вътрешни.';
+$s_plugin_StatusMapper_mappings_title      = 'Активни съответствия на статуси';
+$s_plugin_StatusMapper_no_mappings         = 'Няма конфигурирани съответствия.';
+$s_plugin_StatusMapper_col_project         = 'Проект';
+$s_plugin_StatusMapper_col_internal_status = 'Вътрешен статус (видим за разработчици)';
+$s_plugin_StatusMapper_col_external_status = 'Външен статус (видим за потребители под прага)';
+$s_plugin_StatusMapper_col_threshold       = 'Минимален праг';
+$s_plugin_StatusMapper_col_actions         = 'Действия';
+$s_plugin_StatusMapper_all_projects        = '— Всички проекти —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Добавяне на ново съответствие';
+$s_plugin_StatusMapper_add_mapping         = 'Добавяне на съответствие';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Редактиране на съответствие';
+$s_plugin_StatusMapper_edit                = 'Редактиране';
+$s_plugin_StatusMapper_save_mapping        = 'Запазване';
+$s_plugin_StatusMapper_cancel              = 'Отказ';
+$s_plugin_StatusMapper_delete              = 'Изтриване';
+$s_plugin_StatusMapper_confirm_delete      = 'Сигурни ли сте, че искате да изтриете това съответствие?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Вече съществува съответствие за този статус за избрания проект.';
+$s_plugin_StatusMapper_sidebar_link        = 'Съответствие на статуси';

@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Mostra estados externos aos usuarios por baixo do umbral mínimo en vez dos estados internos.';
+$s_plugin_StatusMapper_mappings_title      = 'Correspondencias de estado activas';
+$s_plugin_StatusMapper_no_mappings         = 'Non hai correspondencias configuradas.';
+$s_plugin_StatusMapper_col_project         = 'Proxecto';
+$s_plugin_StatusMapper_col_internal_status = 'Estado interno (visible para desenvolvedores)';
+$s_plugin_StatusMapper_col_external_status = 'Estado externo (visible para usuarios por baixo do umbral)';
+$s_plugin_StatusMapper_col_threshold       = 'Umbral mínimo';
+$s_plugin_StatusMapper_col_actions         = 'Accións';
+$s_plugin_StatusMapper_all_projects        = '— Todos os proxectos —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Engadir nova correspondencia';
+$s_plugin_StatusMapper_add_mapping         = 'Engadir correspondencia';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Editar correspondencia';
+$s_plugin_StatusMapper_edit                = 'Editar';
+$s_plugin_StatusMapper_save_mapping        = 'Gardar';
+$s_plugin_StatusMapper_cancel              = 'Cancelar';
+$s_plugin_StatusMapper_delete              = 'Eliminar';
+$s_plugin_StatusMapper_confirm_delete      = 'Está seguro de que desexa eliminar esta correspondencia?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Xa existe unha correspondencia para este estado no proxecto seleccionado.';
+$s_plugin_StatusMapper_sidebar_link        = 'Correspondencia de estados';

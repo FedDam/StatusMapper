@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Shows external statuses to users at or below the minimum threshold instead of internal ones.';
+$s_plugin_StatusMapper_mappings_title      = 'Active status mappings';
+$s_plugin_StatusMapper_no_mappings         = 'No mappings configured yet.';
+$s_plugin_StatusMapper_col_project         = 'Project';
+$s_plugin_StatusMapper_col_internal_status = 'Internal status (visible to developers)';
+$s_plugin_StatusMapper_col_external_status = 'External status (visible to users at or below threshold)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimum threshold';
+$s_plugin_StatusMapper_col_actions         = 'Actions';
+$s_plugin_StatusMapper_all_projects        = '— All projects —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Add new mapping';
+$s_plugin_StatusMapper_add_mapping         = 'Add mapping';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Edit mapping';
+$s_plugin_StatusMapper_edit                = 'Edit';
+$s_plugin_StatusMapper_save_mapping        = 'Save';
+$s_plugin_StatusMapper_cancel              = 'Cancel';
+$s_plugin_StatusMapper_delete              = 'Delete';
+$s_plugin_StatusMapper_confirm_delete      = 'Are you sure you want to delete this mapping?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'A mapping for this status already exists for the selected project.';
+$s_plugin_StatusMapper_sidebar_link        = 'Status Mapping';

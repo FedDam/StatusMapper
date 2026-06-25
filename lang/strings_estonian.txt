@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Kuvab väliseid staatusi miinimumläve all olevatele kasutajatele sisemiste staatuste asemel.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktiivsed staatuse vastendused';
+$s_plugin_StatusMapper_no_mappings         = 'Vastendusi pole konfigureeritud.';
+$s_plugin_StatusMapper_col_project         = 'Projekt';
+$s_plugin_StatusMapper_col_internal_status = 'Sisemine staatus (arendajatele nähtav)';
+$s_plugin_StatusMapper_col_external_status = 'Väline staatus (läve all olevatele kasutajatele nähtav)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimaalne lävi';
+$s_plugin_StatusMapper_col_actions         = 'Toimingud';
+$s_plugin_StatusMapper_all_projects        = '— Kõik projektid —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Lisa uus vastendus';
+$s_plugin_StatusMapper_add_mapping         = 'Lisa vastendus';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Muuda vastendust';
+$s_plugin_StatusMapper_edit                = 'Muuda';
+$s_plugin_StatusMapper_save_mapping        = 'Salvesta';
+$s_plugin_StatusMapper_cancel              = 'Tühista';
+$s_plugin_StatusMapper_delete              = 'Kustuta';
+$s_plugin_StatusMapper_confirm_delete      = 'Kas olete kindel, et soovite selle vastenduse kustutada?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Selle staatuse vastendus valitud projektis on juba olemas.';
+$s_plugin_StatusMapper_sidebar_link        = 'Staatuse vastendamine';

@@ -1,0 +1,20 @@
+<?php
+$s_plugin_StatusMapper_plugin_description  = 'Prikazuje spoljne statuse korisnicima ispod minimalnog praga umesto unutrašnjih.';
+$s_plugin_StatusMapper_mappings_title      = 'Aktivna mapiranja statusa';
+$s_plugin_StatusMapper_no_mappings         = 'Nema konfigurisanih mapiranja.';
+$s_plugin_StatusMapper_col_project         = 'Projekat';
+$s_plugin_StatusMapper_col_internal_status = 'Unutrašnji status (vidljiv programerima)';
+$s_plugin_StatusMapper_col_external_status = 'Spoljni status (vidljiv korisnicima ispod praga)';
+$s_plugin_StatusMapper_col_threshold       = 'Minimalni prag';
+$s_plugin_StatusMapper_col_actions         = 'Radnje';
+$s_plugin_StatusMapper_all_projects        = '— Svi projekti —';
+$s_plugin_StatusMapper_add_mapping_title   = 'Dodaj novo mapiranje';
+$s_plugin_StatusMapper_add_mapping         = 'Dodaj mapiranje';
+$s_plugin_StatusMapper_edit_mapping_title  = 'Uredi mapiranje';
+$s_plugin_StatusMapper_edit                = 'Uredi';
+$s_plugin_StatusMapper_save_mapping        = 'Sačuvaj';
+$s_plugin_StatusMapper_cancel              = 'Otkaži';
+$s_plugin_StatusMapper_delete              = 'Obriši';
+$s_plugin_StatusMapper_confirm_delete      = 'Da li ste sigurni da želite da obrišete ovo mapiranje?';
+$s_plugin_StatusMapper_duplicate_mapping   = 'Mapiranje za ovaj status već postoji za izabrani projekat.';
+$s_plugin_StatusMapper_sidebar_link        = 'Mapiranje statusa';
