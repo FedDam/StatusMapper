@@ -124,7 +124,7 @@ $t_projects = project_get_all_rows();
 
 layout_page_header( plugin_lang_get( 'plugin_name' ) );
 layout_page_begin();
-print_manage_menu();
+print_manage_menu( 'manage_plugin_page.php' );
 ?>
 
 <div class="col-md-12 col-xs-12">

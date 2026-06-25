@@ -20,9 +20,9 @@ class StatusMapperPlugin extends MantisPlugin {
         $this->description = plugin_lang_get( 'plugin_description' );
         $this->version     = '1.0.0';
         $this->requires    = array( 'MantisCore' => '2.0.0' );
-        $this->author      = '';
+        $this->page        = 'config';
+        $this->author      = 'Federico D\'Amico';
         $this->contact     = '';
-        $this->url         = '';
     }
 
     public function config() {
@@ -54,9 +54,8 @@ class StatusMapperPlugin extends MantisPlugin {
 
     public function hooks() {
         return array(
-            'EVENT_LAYOUT_PAGE_FOOTER'   => 'page_footer',
-            'EVENT_MENU_MANAGE'          => 'menu_manage_link',
-            'EVENT_NOTIFY_USER_EXCLUDE'  => 'notify_user_exclude',
+            'EVENT_LAYOUT_PAGE_FOOTER'  => 'page_footer',
+            'EVENT_NOTIFY_USER_EXCLUDE' => 'notify_user_exclude',
         );
     }
 
@@ -282,15 +281,4 @@ class StatusMapperPlugin extends MantisPlugin {
            . '</script>' . "\n";
     }
 
-    public function menu_manage_link( $p_event ) {
-        if ( !access_has_global_level( MANAGER ) ) {
-            return array();
-        }
-
-        return array(
-            '<a href="' . string_html_specialchars( plugin_page( 'config', true ) ) . '">'
-            . plugin_lang_get( 'sidebar_link' )
-            . '</a>'
-        );
-    }
 }
