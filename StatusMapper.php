@@ -78,19 +78,30 @@ class StatusMapperPlugin extends MantisPlugin {
         plugin_push_current( 'StatusMapper' );
 
         $t_label_map = array();
+        $t_color_map = array();
         if ( function_exists( 'auth_is_user_authenticated' ) && auth_is_user_authenticated() ) {
-            $t_label_map = $this->build_label_map_for_observer( auth_get_current_user_id() );
+            $t_maps      = $this->build_maps_for_observer( auth_get_current_user_id() );
+            $t_label_map = $t_maps['labels'];
+            $t_color_map = $t_maps['colors'];
         }
 
         plugin_pop_current();
 
-        if ( empty( $t_label_map ) ) {
+        if ( empty( $t_label_map ) && empty( $t_color_map ) ) {
             return $p_output;
         }
 
-        $p_output = $this->strip_history_rows( $p_output, $t_label_map );
-        $p_output = $this->strip_select_options( $p_output, $t_label_map );
-        return $this->replace_labels( $p_output, $t_label_map );
+        if ( ! empty( $t_label_map ) ) {
+            $p_output = $this->strip_history_rows( $p_output, $t_label_map );
+            $p_output = $this->strip_select_options( $p_output, $t_label_map );
+            $p_output = $this->replace_labels( $p_output, $t_label_map );
+        }
+
+        if ( ! empty( $t_color_map ) ) {
+            $p_output = $this->replace_colors( $p_output, $t_color_map );
+        }
+
+        return $p_output;
     }
 
     // =========================================================================
@@ -98,10 +109,12 @@ class StatusMapperPlugin extends MantisPlugin {
     // =========================================================================
 
     /**
-     * Returns only the mappings for which the current user qualifies as observer
+     * Returns label and color maps for which the current user qualifies as observer
      * (access level <= mapping's threshold).
+     *
+     * Returns array( 'labels' => [...], 'colors' => [...] ).
      */
-    private function build_label_map_for_observer( $p_user_id ) {
+    private function build_maps_for_observer( $p_user_id ) {
         $t_result = db_query(
             'SELECT project_id, internal_status, external_status, threshold'
             . ' FROM ' . plugin_table( 'mapping' )
@@ -109,6 +122,7 @@ class StatusMapperPlugin extends MantisPlugin {
 
         $t_eff_level = null; // lazy-computed for project_id=0 mappings
         $t_label_map = array();
+        $t_color_map = array();
 
         while ( $t_row = db_fetch_array( $t_result ) ) {
             $t_project_id = (int) $t_row['project_id'];
@@ -144,9 +158,19 @@ class StatusMapperPlugin extends MantisPlugin {
             if ( $t_int_label !== $t_ext_label ) {
                 $t_label_map[ $t_int_label ] = $t_ext_label;
             }
+
+            if ( function_exists( 'get_status_color' ) ) {
+                $t_int_color = strtolower( get_status_color( $t_int ) );
+                $t_ext_color = strtolower( get_status_color( $t_ext ) );
+                if ( $t_int_color !== $t_ext_color
+                     && $t_int_color !== ''
+                     && $t_ext_color !== '' ) {
+                    $t_color_map[ $t_int_color ] = $t_ext_color;
+                }
+            }
         }
 
-        return $t_label_map;
+        return array( 'labels' => $t_label_map, 'colors' => $t_color_map );
     }
 
     /**
@@ -218,6 +242,27 @@ class StatusMapperPlugin extends MantisPlugin {
             '',
             $p_html
         );
+    }
+
+    private function replace_colors( $p_html, array $p_color_map ) {
+        foreach ( $p_color_map as $t_from => $t_to ) {
+            $t_from_esc = preg_quote( $t_from, '~' );
+
+            // bgcolor="..." attribute (MantisBT bug-list rows)
+            $p_html = preg_replace(
+                '~(bgcolor\s*=\s*["\'])' . $t_from_esc . '(["\'])~i',
+                '${1}' . $t_to . '${2}',
+                $p_html
+            );
+
+            // background-color: or background: in inline style attributes
+            $p_html = preg_replace(
+                '~(background(?:-color)?\s*:\s*)' . $t_from_esc . '([\s;"\'])~i',
+                '${1}' . $t_to . '${2}',
+                $p_html
+            );
+        }
+        return $p_html;
     }
 
     private function replace_labels( $p_html, array $p_label_map ) {
