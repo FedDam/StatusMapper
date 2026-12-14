@@ -33,6 +33,7 @@ class StatusMapperPlugin extends MantisPlugin {
         $this->page        = 'config';
         $this->author      = 'Federico D\'Amico';
         $this->contact     = '';
+        $this->url         = 'https://github.com/FedDam/StatusMapper';
     }
 
     public function config() {

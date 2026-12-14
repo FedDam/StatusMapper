@@ -1,82 +1,50 @@
 # StatusMapper
 
-Plugin per MantisBT che mostra uno stato esterno agli utenti con livello di accesso basso, mantenendo lo stato interno visibile ai ruoli tecnici.
+MantisBT plugin that shows some users an **external** status in place of an **internal** one.
 
-## Compatibilita
+Typical use: customers who report issues should see "In progress" while the team moves the issue through
+"Internal testing", "Internal review" and so on. Developers keep seeing the real statuses.
 
-- MantisBT 2.x (richiede almeno 2.0.0)
-- PHP compatibile con la tua installazione MantisBT
+To create statuses and pick their colors, see the companion plugin
+[CustomStatuses](https://github.com/FedDam/CustomStatuses). The two plugins are independent.
 
-## Struttura plugin
+## Requirements
 
-La cartella del plugin deve chiamarsi esattamente:
+MantisBT 2.0.0 or later. Tested on 2.0.0, 2.28.3 and 2.29.0 (PHP 7.0 to 8.3; the code is PHP 5.6 compatible).
 
-- StatusMapper
+## Installation
 
-e contenere almeno:
+1. Copy the `StatusMapper` folder into MantisBT's `plugins/` directory.
+2. Install it from *Manage → Manage Plugins*.
+3. Open its configuration page (requires `manage_plugin_threshold`, administrator by default).
 
-- StatusMapper.php
-- lang/
-- pages/
+## Configuration
 
-## Installazione locale
+Each mapping reads as a sentence: *in project X, users up to level Y see status B instead of status A*.
 
-1. Copia la cartella StatusMapper dentro la cartella plugins della tua istanza MantisBT.
-2. Accedi a Mantis come amministratore.
-3. Vai in Manage -> Manage Plugins.
-4. Installa StatusMapper.
-5. Apri la pagina di configurazione del plugin per creare le mappature stato.
+- A mapping for a project applies only to that project; an "All projects" mapping applies everywhere.
+  For the same internal status, the project mapping wins.
+- Users above the level see the real status.
+- The **preview** shows, for a user level and a project, which status each real status is displayed as.
 
-## Configurazione del plugin
+## What it covers
 
-Nella pagina di configurazione puoi creare righe di mapping con:
+| Where | Behaviour |
+|---|---|
+| Web pages | Internal status names and colors (MantisBT 2.x CSS classes and legacy `bgcolor`) are replaced; internal statuses are removed from status drop-downs and history rows. Form fields (`<textarea>`, `<input>`) are never changed. |
+| CSV / Excel export | Status names are replaced. |
+| REST API (2.1+) | Status objects in JSON responses (issues, lists, history) are replaced for the requesting user. |
+| Status-change email | Not sent when the status the user sees does not change (e.g. two internal statuses mapped to the same external one). |
+| Email body | Internal status names are replaced for each recipient. |
+| `GET /api/rest/plugins/StatusMapper/statuses` | Statuses as the web page shows them (label, color, workflow, mapping). Returns 403 to users subject to a mapping. |
 
-- progetto (specifico o tutti)
-- stato interno
-- stato esterno
-- soglia massima di visibilita (threshold)
+Not covered: `GET /api/rest/config?option=status_enum_string` (raw status list), RSS feeds, and Summary/filters,
+where two internal statuses mapped to the same external one appear as two identical rows.
 
-Gli utenti con livello minore o uguale alla soglia vedono lo stato esterno.
+## Upgrading from 1.0.0
 
-Una mappatura di un progetto vale solo nelle pagine di quel progetto (e nelle pagine non legate a un progetto, se
-l'utente ha quel livello lì); una mappatura "tutti i progetti" vale ovunque. Per lo stesso stato interno la mappatura
-del progetto vince su quella di tutti i progetti. La pagina di configurazione richiede il livello per gestire i plugin
-(`manage_plugin_threshold`, di default amministratore).
+The database schema is unchanged; existing mappings keep working.
 
-## Cosa fa e cosa non copre
+## License
 
-- Pagine web: sostituisce nomi e colori degli stati interni, toglie dalle tendine degli stati le voci interne e dallo
-  storico le righe con stati interni. Tocca solo le pagine HTML e le esportazioni CSV/Excel dell'elenco ticket (dove
-  cambia solo i nomi); non tocca allegati, JSON e RSS, né i campi dei moduli (`<textarea>`, `<input>`), così modificare
-  un testo non salva il nome esterno al posto dell'originale. I doppioni nelle tendine degli stati li nasconde
-  `files/status_dedupe.js` (file esterno: Mantis vieta gli script dentro la pagina).
-- API REST di Mantis: nelle risposte JSON (ticket, elenchi, storico) gli stati interni diventano quelli esterni per
-  chi è sotto la soglia.
-- Mail di cambio stato: non parte se lo stato che l'utente vede non cambia, cioè se il vecchio e il nuovo stato,
-  mappati, mostrano lo stesso nome (es. TEST IN CORSO INTERNO → COMPLETATO INTERNO, entrambi IN LAVORAZIONE, oppure
-  IN LAVORAZIONE → TEST IN CORSO INTERNO). Lo stato precedente viene letto dallo storico del ticket.
-- Testo di tutte le mail: i nomi degli stati interni diventano quelli esterni per il destinatario.
-- Non copre: `GET /api/rest/config?option=status_enum_string` (elenco grezzo degli stati), i feed RSS, e il
-  Riepilogo/filtri, dove due stati interni mappati sullo stesso esterno compaiono come due righe uguali.
-
-Provato il 2026-12-14 su MantisBT 2.28.3 in Docker (aggiornamento dalla 1.0.0, mappature di produzione, pagine,
-CSV, API REST, mail in coda con `email_send_using_cronjob`).
-
-## API REST (dalla 1.1.0)
-
-L'output buffer cambia solo le pagine HTML: le API REST di Mantis vedono gli stati senza le etichette della pagina.
-Per i client API il plugin espone:
-
-```
-GET /api/rest/plugins/StatusMapper/statuses?project_id=34&lang=italian
-Authorization: <token API>
-```
-
-`project_id` e `lang` sono facoltativi (default: tutti i progetti, lingua dell'utente). Per ogni stato restituisce
-`id`, `name` (nome interno), `label` (come nella pagina web), `color`, `transitions` (stati raggiungibili dal flusso)
-e `mapping` (`external_status` e `threshold` della mappatura del plugin, o `null`).
-
-Risponde 403 agli utenti soggetti a una mappatura sul progetto (vedrebbero gli stati interni che il plugin nasconde
-loro) e a chi non ha accesso al progetto.
-
-Richiede MantisBT con API REST per i plugin (`EVENT_REST_API_ROUTES`, `plugin_route_group()`).
+See [LICENSE](LICENSE).

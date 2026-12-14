@@ -45,55 +45,6 @@ function statusmapper_effective( array $p_rows, $p_project_id, $p_level ) {
     return array_filter( $t_map, function ( $v ) { return $v !== null; } );
 }
 
-// ── Actions ──────────────────────────────────────────────────────────────────
-
-$t_action = gpc_get_string( 'action', '' );
-
-if ( $t_action === 'add' || $t_action === 'update' ) {
-    form_security_validate( 'status_mapper_' . $t_action );
-    $t_id              = gpc_get_int( 'mapping_id', 0 );
-    $t_project_id      = gpc_get_int( 'project_id', 0 );
-    $t_internal_status = gpc_get_int( 'internal_status' );
-    $t_external_status = gpc_get_int( 'external_status' );
-    $t_threshold       = gpc_get_int( 'threshold', REPORTER );
-    form_security_purge( 'status_mapper_' . $t_action );
-    $t_back = $t_action === 'update' ? '&mapping_id=' . $t_id : '';
-
-    if ( $t_internal_status === $t_external_status ) {
-        print_header_redirect( $t_page . $t_back . '&err=same_status' );
-    }
-    $t_check = db_query(
-        'SELECT id FROM ' . plugin_table( 'mapping' )
-        . ' WHERE project_id = ' . db_param() . ' AND internal_status = ' . db_param() . ' AND id <> ' . db_param(),
-        array( $t_project_id, $t_internal_status, $t_id )
-    );
-    if ( db_num_rows( $t_check ) > 0 ) {
-        print_header_redirect( $t_page . $t_back . '&err=duplicate_mapping' );
-    }
-
-    if ( $t_action === 'add' ) {
-        db_query(
-            'INSERT INTO ' . plugin_table( 'mapping' ) . ' (project_id, internal_status, external_status, threshold)'
-            . ' VALUES (' . db_param() . ', ' . db_param() . ', ' . db_param() . ', ' . db_param() . ')',
-            array( $t_project_id, $t_internal_status, $t_external_status, $t_threshold )
-        );
-    } else {
-        db_query(
-            'UPDATE ' . plugin_table( 'mapping' ) . ' SET project_id = ' . db_param() . ', internal_status = ' . db_param()
-            . ', external_status = ' . db_param() . ', threshold = ' . db_param() . ' WHERE id = ' . db_param(),
-            array( $t_project_id, $t_internal_status, $t_external_status, $t_threshold, $t_id )
-        );
-    }
-    print_header_redirect( $t_page . '&msg=saved' );
-}
-
-if ( $t_action === 'delete' ) {
-    form_security_validate( 'status_mapper_delete' );
-    db_query( 'DELETE FROM ' . plugin_table( 'mapping' ) . ' WHERE id = ' . db_param(), array( gpc_get_int( 'mapping_id' ) ) );
-    form_security_purge( 'status_mapper_delete' );
-    print_header_redirect( $t_page . '&msg=deleted' );
-}
-
 // Only known messages: the parameters come from the URL.
 $t_err = gpc_get_string( 'err', '' );
 if ( !in_array( $t_err, array( 'duplicate_mapping', 'same_status' ), true ) ) {
@@ -197,9 +148,9 @@ print_manage_menu( 'manage_plugin_page.php' );
                             string_html_specialchars( isset( $t_access_levels[ $t_thr ] ) ? $t_access_levels[ $t_thr ] : $t_thr ) ) ?></td>
                         <td class="sm-actions">
                             <a href="<?php echo string_attribute( $t_page . '&mapping_id=' . (int) $t_row['id'] ) ?>" class="btn btn-xs btn-white btn-primary"><?php echo plugin_lang_get( 'edit' ) ?></a>
-                            <form method="post" action="<?php echo plugin_page( 'config' ) ?>" class="sm-inline sm-confirm"
+                            <form method="post" action="<?php echo plugin_page( 'config_update' ) ?>" class="sm-inline sm-confirm"
                                   data-confirm="<?php echo string_attribute( plugin_lang_get( 'confirm_delete' ) ) ?>">
-                                <?php echo form_security_field( 'status_mapper_delete' ) ?>
+                                <?php echo form_security_field( 'plugin_StatusMapper_delete' ) ?>
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="mapping_id" value="<?php echo (int) $t_row['id'] ?>">
                                 <button type="submit" class="btn btn-xs btn-white btn-danger"><?php echo plugin_lang_get( 'delete' ) ?></button>
@@ -221,8 +172,8 @@ print_manage_menu( 'manage_plugin_page.php' );
             <h4 class="widget-title lighter"><?php echo plugin_lang_get( $t_edit_row ? 'edit_mapping_title' : 'add_mapping_title' ) ?></h4>
         </div>
         <div class="widget-body"><div class="widget-main">
-            <form method="post" action="<?php echo plugin_page( 'config' ) ?>" class="sm-sentence">
-                <?php echo form_security_field( $t_edit_row ? 'status_mapper_update' : 'status_mapper_add' ) ?>
+            <form method="post" action="<?php echo plugin_page( 'config_update' ) ?>" class="sm-sentence">
+                <?php echo form_security_field( $t_edit_row ? 'plugin_StatusMapper_update' : 'plugin_StatusMapper_add' ) ?>
                 <input type="hidden" name="action" value="<?php echo $t_edit_row ? 'update' : 'add' ?>">
                 <input type="hidden" name="mapping_id" value="<?php echo (int) $t_form['id'] ?>">
                 <div class="sm-line"><span><?php echo plugin_lang_get( 's_in' ) ?></span>
