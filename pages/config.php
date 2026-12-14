@@ -1,5 +1,6 @@
 <?php
-access_ensure_global_level( MANAGER );
+// Same permission MantisBT requires to manage plugins (default ADMINISTRATOR).
+access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
 // ── Handle POST actions ──────────────────────────────────────────────────────
 
@@ -82,7 +83,11 @@ if ( $t_action === 'delete' ) {
     print_header_redirect( plugin_page( 'config', true ) );
 }
 
+// Only known messages: the parameter comes from the URL.
 $t_err = gpc_get_string( 'err', '' );
+if ( !in_array( $t_err, array( 'duplicate_mapping' ), true ) ) {
+    $t_err = '';
+}
 
 // ── Fetch data ───────────────────────────────────────────────────────────────
 

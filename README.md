@@ -38,3 +38,37 @@ Nella pagina di configurazione puoi creare righe di mapping con:
 
 Gli utenti con livello minore o uguale alla soglia vedono lo stato esterno.
 
+Una mappatura di un progetto vale solo nelle pagine di quel progetto (e nelle pagine non legate a un progetto, se
+l'utente ha quel livello lì); una mappatura "tutti i progetti" vale ovunque. Per lo stesso stato interno la mappatura
+del progetto vince su quella di tutti i progetti. La pagina di configurazione richiede il livello per gestire i plugin
+(`manage_plugin_threshold`, di default amministratore).
+
+## Cosa fa e cosa non copre
+
+- Pagine web: sostituisce nomi e colori degli stati interni, toglie dalle tendine degli stati le voci interne e dallo
+  storico le righe con stati interni. Tocca solo le risposte HTML (non download, JSON, CSV, RSS) e non i campi dei
+  moduli (`<textarea>`, `<input>`), così modificare un testo non salva il nome esterno al posto dell'originale.
+- Mail: sopprime la mail di cambio stato verso un ticket in stato interno agli utenti sotto la soglia.
+- Non copre: le risposte dell'API REST di Mantis (es. `GET /api/rest/issues/{id}` restituisce lo stato interno), il
+  corpo delle altre notifiche (note, modifiche) e i feed RSS. Chi deve non vedere gli stati interni non dovrebbe avere
+  token API.
+
+
+## API REST (dalla 1.1.0)
+
+L'output buffer cambia solo le pagine HTML: le API REST di Mantis vedono gli stati senza le etichette della pagina.
+Per i client API il plugin espone:
+
+```
+GET /api/rest/plugins/StatusMapper/statuses?project_id=34&lang=italian
+Authorization: <token API>
+```
+
+`project_id` e `lang` sono facoltativi (default: tutti i progetti, lingua dell'utente). Per ogni stato restituisce
+`id`, `name` (nome interno), `label` (come nella pagina web), `color`, `transitions` (stati raggiungibili dal flusso)
+e `mapping` (`external_status` e `threshold` della mappatura del plugin, o `null`).
+
+Risponde 403 agli utenti soggetti a una mappatura sul progetto (vedrebbero gli stati interni che il plugin nasconde
+loro) e a chi non ha accesso al progetto.
+
+Richiede MantisBT con API REST per i plugin (`EVENT_REST_API_ROUTES`, `plugin_route_group()`).
