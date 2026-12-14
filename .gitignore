@@ -1,1 +1,13 @@
+# Operating systems
 .DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# Release archives (built from the repository, attached to GitHub releases)
+*.zip
+*.tar.gz
