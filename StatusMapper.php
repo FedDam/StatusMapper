@@ -28,7 +28,7 @@ class StatusMapperPlugin extends MantisPlugin {
     public function register() {
         $this->name        = plugin_lang_get( 'plugin_name' );
         $this->description = plugin_lang_get( 'plugin_description' );
-        $this->version     = '1.1.0';
+        $this->version     = '1.0.0';
         $this->requires    = array( 'MantisCore' => '2.0.0' );
         $this->page        = 'config';
         $this->author      = 'Federico D\'Amico';

@@ -41,10 +41,6 @@ Each mapping reads as a sentence: *in project X, users up to level Y see status 
 Not covered: `GET /api/rest/config?option=status_enum_string` (raw status list), RSS feeds, and Summary/filters,
 where two internal statuses mapped to the same external one appear as two identical rows.
 
-## Upgrading from 1.0.0
-
-The database schema is unchanged; existing mappings keep working.
-
 ## License
 
 See [LICENSE](LICENSE).

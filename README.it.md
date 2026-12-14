@@ -42,10 +42,6 @@ dello stato A*.
 Non copre: `GET /api/rest/config?option=status_enum_string` (elenco grezzo degli stati), i feed RSS, e
 Riepilogo/filtri, dove due stati interni mappati sullo stesso esterno compaiono come due righe uguali.
 
-## Aggiornamento dalla 1.0.0
-
-Lo schema del database non cambia; le mappature esistenti continuano a funzionare.
-
 ## Licenza
 
 Vedi [LICENSE](LICENSE).
