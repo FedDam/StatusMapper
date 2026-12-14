@@ -16,8 +16,11 @@
  * (or to "all projects" pages); a row with project_id = 0 applies everywhere. For the
  * same internal status, the project row wins over the "all projects" row.
  *
- * Known limits: core REST API responses (e.g. GET /issues) and the body of other
- * notification emails still carry the internal status; see README.
+ * Outside HTML pages:
+ *   - REST API: a middleware rewrites the status objects of JSON responses (issues, history).
+ *   - Emails: the status-change email is suppressed when the visible status does not change; the body
+ *     of every email is rewritten
+ *     for its recipient (EVENT_DISPLAY_EMAIL, recipient read from email_store()'s arguments).
  */
 
 class StatusMapperPlugin extends MantisPlugin {
@@ -64,6 +67,7 @@ class StatusMapperPlugin extends MantisPlugin {
             'EVENT_LAYOUT_PAGE_FOOTER'  => 'page_footer',
             'EVENT_NOTIFY_USER_EXCLUDE' => 'notify_user_exclude',
             'EVENT_REST_API_ROUTES'     => 'rest_routes',
+            'EVENT_DISPLAY_EMAIL'       => 'email_text',
         );
     }
 
@@ -134,7 +138,17 @@ class StatusMapperPlugin extends MantisPlugin {
      *
      * Returns array( internal_status => array( external_status, threshold, project_id ) ).
      */
+    private $mappings_cache = array();
+
     private function applicable_mappings( $p_user_id, $p_project_id ) {
+        $t_key = (int) $p_user_id . ':' . (int) $p_project_id;
+        if ( !isset( $this->mappings_cache[ $t_key ] ) ) {
+            $this->mappings_cache[ $t_key ] = $this->load_applicable_mappings( $p_user_id, $p_project_id );
+        }
+        return $this->mappings_cache[ $t_key ];
+    }
+
+    private function load_applicable_mappings( $p_user_id, $p_project_id ) {
         if ( $p_project_id > 0 ) {
             $t_result = db_query(
                 'SELECT project_id, internal_status, external_status, threshold FROM ' . plugin_table( 'mapping' )
@@ -335,13 +349,16 @@ class StatusMapperPlugin extends MantisPlugin {
     // =========================================================================
 
     /**
-     * Suppresses the status-change email to a user who must not see the bug's new (internal) status.
-     * MantisBT calls this for every potential recipient; return true to exclude the user.
+     * Status-change email: MantisBT calls this for every potential recipient; return true to exclude the user.
+     * The email is suppressed when the status the user sees does not change, i.e. when old and new status
+     * show the same name to them once mapped: internal → its external status, external → itself
+     * (e.g. TEST IN CORSO INTERNO → COMPLETATO INTERNO, both shown as IN LAVORAZIONE, or
+     * IN LAVORAZIONE → TEST IN CORSO INTERNO). When the visible status changes, the email is sent and its
+     * body is rewritten by email_text().
      *
-     * The notify type of a status change is the status name with spaces as underscores, but which
-     * name (enum name of the bug's project, global enum name, translated label) depends on the
-     * MantisBT version and configuration: all of them are accepted, case-insensitive. Only the
-     * bug's current status is checked, so other notifications (notes, updates) are not affected.
+     * The notify type of a status change is the status name with spaces as underscores, but which name
+     * (enum name of the bug's project, global enum name, translated label) depends on the MantisBT version
+     * and configuration: all of them are accepted, case-insensitive. Other notifications are not affected.
      */
     public function notify_user_exclude( $p_event, $p_bug_id, $p_notify_type, $p_user_id ) {
         if ( !bug_exists( $p_bug_id ) ) {
@@ -352,12 +369,38 @@ class StatusMapperPlugin extends MantisPlugin {
         if ( !in_array( strtolower( (string) $p_notify_type ), $this->status_notify_types( $t_status, $t_project_id ), true ) ) {
             return false;
         }
+        $t_old_status = $this->previous_status( $p_bug_id, $t_status );
+        if ( $t_old_status === null ) {
+            return false;
+        }
 
         plugin_push_current( 'StatusMapper' );
         $t_mappings = $this->applicable_mappings( $p_user_id, $t_project_id );
         plugin_pop_current();
 
-        return isset( $t_mappings[ $t_status ] );
+        return $this->visible_status( $t_old_status, $t_mappings, $t_project_id )
+            === $this->visible_status( $t_status, $t_mappings, $t_project_id );
+    }
+
+    /** Status before the last status change of the bug (history is written before the email is sent). */
+    private function previous_status( $p_bug_id, $p_current_status ) {
+        $t_result = db_query(
+            'SELECT old_value, new_value FROM ' . db_get_table( 'bug_history' )
+            . ' WHERE bug_id = ' . db_param() . ' AND field_name = ' . db_param() . ' AND type = ' . db_param()
+            . ' ORDER BY id DESC',
+            array( (int) $p_bug_id, 'status', NORMAL_TYPE ), 1
+        );
+        $t_row = db_fetch_array( $t_result );
+        if ( !$t_row || (int) $t_row['new_value'] !== (int) $p_current_status ) {
+            return null;
+        }
+        return (int) $t_row['old_value'];
+    }
+
+    /** Name of the status as the user sees it: the external status name if mapped, else its own. */
+    private function visible_status( $p_status, array $p_mappings, $p_project_id ) {
+        $t_status = isset( $p_mappings[ $p_status ] ) ? $p_mappings[ $p_status ]['external_status'] : $p_status;
+        return strtolower( get_enum_element( 'status', $t_status, null, $p_project_id ) );
     }
 
     /** Possible notify types for a status: every known name of it, lowercased, spaces as underscores. */
@@ -376,20 +419,123 @@ class StatusMapperPlugin extends MantisPlugin {
         return array_values( array_unique( $t_types ) );
     }
 
-    /** After the status mapping, hides duplicated entries in status drop-downs only. */
+    /**
+     * Rewrites the body of a notification email for its recipient. EVENT_DISPLAY_EMAIL carries only the
+     * text: the recipient and the bug come from the arguments of email_store() and of
+     * email_bug_info_to_one_user() on the call stack. If they are not there (other uses of the event,
+     * e.g. email_send() at delivery time) the text is returned unchanged.
+     */
+    public function email_text( $p_event, $p_string ) {
+        $t_recipient = null;
+        $t_bug_id    = null;
+        foreach ( debug_backtrace( 0, 12 ) as $t_frame ) {
+            if ( !isset( $t_frame['function'], $t_frame['args'] ) ) {
+                continue;
+            }
+            if ( $t_frame['function'] === 'email_store' && isset( $t_frame['args'][0] ) ) {
+                $t_recipient = $t_frame['args'][0];
+            } else if ( $t_frame['function'] === 'email_bug_info_to_one_user' && isset( $t_frame['args'][0]['email_bug'] ) ) {
+                $t_bug_id = (int) $t_frame['args'][0]['email_bug'];
+            }
+        }
+        if ( $t_recipient === null || $t_bug_id === null || !bug_exists( $t_bug_id ) ) {
+            return $p_string;
+        }
+        $t_user_id = user_get_id_by_email( $t_recipient );
+        if ( !$t_user_id ) {
+            return $p_string;
+        }
+
+        plugin_push_current( 'StatusMapper' );
+        $t_mappings = $this->applicable_mappings( $t_user_id, (int) bug_get_field( $t_bug_id, 'project_id' ) );
+        plugin_pop_current();
+        if ( empty( $t_mappings ) ) {
+            return $p_string;
+        }
+        $t_labels = $this->build_maps( $t_mappings )['labels'];
+        return empty( $t_labels ) ? $p_string : strtr( $p_string, $t_labels );
+    }
+
+    /**
+     * REST middleware: in JSON responses replaces each internal status object
+     * ({"status": {"id", "name", "label", "color"}} and status history values) with the external one,
+     * for the user making the request and the project of the issue that contains it.
+     */
+    public function rest_middleware( $p_request, $p_response, $p_next ) {
+        $t_response = $p_next( $p_request, $p_response );
+        if ( !auth_is_user_authenticated()
+             || stripos( $t_response->getHeaderLine( 'Content-Type' ), 'application/json' ) === false ) {
+            return $t_response;
+        }
+        $t_body = (string) $t_response->getBody();
+        $t_data = json_decode( $t_body, true );
+        if ( !is_array( $t_data ) ) {
+            return $t_response;
+        }
+
+        $t_changed = false;
+        $t_data = $this->rewrite_statuses( $t_data, auth_get_current_user_id(), ALL_PROJECTS, $t_changed );
+        if ( !$t_changed ) {
+            return $t_response;
+        }
+        $t_new_body = new \Slim\Http\Body( fopen( 'php://temp', 'r+' ) );
+        $t_new_body->write( json_encode( $t_data ) );
+        return $t_response->withBody( $t_new_body )->withoutHeader( 'Content-Length' );
+    }
+
+    /** Walks a decoded JSON tree; the project of the closest issue decides which mappings apply. */
+    private function rewrite_statuses( array $p_node, $p_user_id, $p_project_id, &$p_changed ) {
+        if ( isset( $p_node['project']['id'] ) && isset( $p_node['status'] ) ) {
+            $p_project_id = (int) $p_node['project']['id']; // an issue
+        }
+        $t_is_status_change = isset( $p_node['field']['name'] ) && $p_node['field']['name'] === 'status';
+
+        foreach ( $p_node as $t_key => $t_value ) {
+            if ( !is_array( $t_value ) ) {
+                continue;
+            }
+            $t_is_status = $t_key === 'status'
+                || ( $t_is_status_change && ( $t_key === 'old_value' || $t_key === 'new_value' ) );
+            if ( $t_is_status && isset( $t_value['id'] ) && !is_array( $t_value['id'] ) ) {
+                $p_node[ $t_key ] = $this->external_status( $t_value, $p_user_id, $p_project_id, $p_changed );
+            } else {
+                $p_node[ $t_key ] = $this->rewrite_statuses( $t_value, $p_user_id, $p_project_id, $p_changed );
+            }
+        }
+        return $p_node;
+    }
+
+    private function external_status( array $p_status, $p_user_id, $p_project_id, &$p_changed ) {
+        plugin_push_current( 'StatusMapper' );
+        $t_mappings = $this->applicable_mappings( $p_user_id, $p_project_id );
+        plugin_pop_current();
+        $t_int = (int) $p_status['id'];
+        if ( !isset( $t_mappings[ $t_int ] ) ) {
+            return $p_status;
+        }
+        $t_ext = $t_mappings[ $t_int ]['external_status'];
+        $t_enum = config_get( 'status_enum_string', null, null, $p_project_id );
+        $p_changed = true;
+        $t_status = $p_status;
+        $t_status['id'] = $t_ext;
+        if ( isset( $p_status['name'] ) ) {
+            $t_status['name'] = MantisEnum::getLabel( $t_enum, $t_ext );
+        }
+        if ( isset( $p_status['label'] ) ) {
+            $t_status['label'] = get_enum_element( 'status', $t_ext );
+        }
+        if ( isset( $p_status['color'] ) ) {
+            $t_status['color'] = get_status_color( $t_ext, null, $p_project_id );
+        }
+        return $t_status;
+    }
+
+    /**
+     * After the status mapping, hides duplicated entries in status drop-downs only.
+     * External file: MantisBT's Content-Security-Policy (script-src 'self') blocks inline scripts.
+     */
     public function page_footer( $p_event ) {
-        echo '<script>'
-           . '(function(){'
-           .   'document.querySelectorAll("select[name*=status]").forEach(function(s){'
-           .     'var seen={};'
-           .     's.querySelectorAll("option").forEach(function(o){'
-           .       'var t=o.textContent.trim();'
-           .       'if(t){if(seen[t]){o.style.display="none";o.disabled=true;}'
-           .       'else{seen[t]=true;}}'
-           .     '});'
-           .   '});'
-           . '})()'
-           . '</script>' . "\n";
+        echo '<script src="' . string_attribute( plugin_file( 'status_dedupe.js' ) ) . '"></script>' . "\n";
     }
 
     // =========================================================================
@@ -403,6 +549,7 @@ class StatusMapperPlugin extends MantisPlugin {
     public function rest_routes( $p_event_name, $p_event_args ) {
         $t_app    = $p_event_args['app'];
         $t_plugin = $this;
+        $t_app->add( array( $t_plugin, 'rest_middleware' ) );
         $t_app->group(
             plugin_route_group(),
             function() use ( $t_app, $t_plugin ) {

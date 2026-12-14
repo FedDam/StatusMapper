@@ -46,13 +46,21 @@ del progetto vince su quella di tutti i progetti. La pagina di configurazione ri
 ## Cosa fa e cosa non copre
 
 - Pagine web: sostituisce nomi e colori degli stati interni, toglie dalle tendine degli stati le voci interne e dallo
-  storico le righe con stati interni. Tocca solo le risposte HTML e le esportazioni CSV/Excel dell'elenco ticket (dove cambia solo i nomi), non allegati, JSON e RSS e non i campi dei
-  moduli (`<textarea>`, `<input>`), così modificare un testo non salva il nome esterno al posto dell'originale.
-- Mail: sopprime la mail di cambio stato verso un ticket in stato interno agli utenti sotto la soglia.
-- Non copre: le risposte dell'API REST di Mantis (es. `GET /api/rest/issues/{id}` restituisce lo stato interno), il
-  corpo delle altre notifiche (note, modifiche) e i feed RSS. Chi deve non vedere gli stati interni non dovrebbe avere
-  token API.
+  storico le righe con stati interni. Tocca solo le pagine HTML e le esportazioni CSV/Excel dell'elenco ticket (dove
+  cambia solo i nomi); non tocca allegati, JSON e RSS, né i campi dei moduli (`<textarea>`, `<input>`), così modificare
+  un testo non salva il nome esterno al posto dell'originale. I doppioni nelle tendine degli stati li nasconde
+  `files/status_dedupe.js` (file esterno: Mantis vieta gli script dentro la pagina).
+- API REST di Mantis: nelle risposte JSON (ticket, elenchi, storico) gli stati interni diventano quelli esterni per
+  chi è sotto la soglia.
+- Mail di cambio stato: non parte se lo stato che l'utente vede non cambia, cioè se il vecchio e il nuovo stato,
+  mappati, mostrano lo stesso nome (es. TEST IN CORSO INTERNO → COMPLETATO INTERNO, entrambi IN LAVORAZIONE, oppure
+  IN LAVORAZIONE → TEST IN CORSO INTERNO). Lo stato precedente viene letto dallo storico del ticket.
+- Testo di tutte le mail: i nomi degli stati interni diventano quelli esterni per il destinatario.
+- Non copre: `GET /api/rest/config?option=status_enum_string` (elenco grezzo degli stati), i feed RSS, e il
+  Riepilogo/filtri, dove due stati interni mappati sullo stesso esterno compaiono come due righe uguali.
 
+Provato il 2026-12-14 su MantisBT 2.28.3 in Docker (aggiornamento dalla 1.0.0, mappature di produzione, pagine,
+CSV, API REST, mail in coda con `email_send_using_cronjob`).
 
 ## API REST (dalla 1.1.0)
 
