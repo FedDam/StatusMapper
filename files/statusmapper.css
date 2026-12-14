@@ -1,0 +1,16 @@
+/* StatusMapper configuration page */
+.sm-pill { display: inline-block; padding: 3px 10px; border-radius: 12px; border: 1px solid rgba(0,0,0,.15);
+           font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.sm-table td { vertical-align: middle !important; }
+.sm-project { font-weight: 600; width: 22%; }
+.sm-arrow { color: #888; margin: 0 6px; font-size: 12px; }
+.sm-who { color: #555; }
+.sm-actions { text-align: right; white-space: nowrap; }
+.sm-inline { display: inline; }
+.sm-muted { color: #888; font-size: 12px; margin-top: 3px; }
+.sm-sentence .sm-line { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sm-sentence .sm-line > span { width: 180px; text-align: right; color: #555; }
+.sm-sentence .sm-line select { width: auto; min-width: 200px; display: inline-block; }
+.sm-buttons { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; }
+.sm-preview { margin-top: 10px; }
+.sm-preview tr.sm-mapped td { background: #fcf8e3; }

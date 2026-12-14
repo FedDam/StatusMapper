@@ -63,12 +63,21 @@ class StatusMapperPlugin extends MantisPlugin {
     }
 
     public function hooks() {
-        return array(
+        $t_hooks = array(
             'EVENT_LAYOUT_PAGE_FOOTER'  => 'page_footer',
             'EVENT_NOTIFY_USER_EXCLUDE' => 'notify_user_exclude',
             'EVENT_REST_API_ROUTES'     => 'rest_routes',
             'EVENT_DISPLAY_EMAIL'       => 'email_text',
         );
+        // Older MantisBT versions do not declare every event (e.g. no REST API): hooking an undeclared
+        // event raises a warning, so only declared events are hooked.
+        global $g_event_cache;
+        foreach ( array_keys( $t_hooks ) as $t_event ) {
+            if ( is_array( $g_event_cache ) && !isset( $g_event_cache[ $t_event ] ) ) {
+                unset( $t_hooks[ $t_event ] );
+            }
+        }
+        return $t_hooks;
     }
 
     // =========================================================================
@@ -95,7 +104,7 @@ class StatusMapperPlugin extends MantisPlugin {
         }
 
         plugin_push_current( 'StatusMapper' );
-        $t_maps = array( 'labels' => array(), 'colors' => array() );
+        $t_maps = array( 'labels' => array(), 'colors' => array(), 'classes' => array() );
         if ( function_exists( 'auth_is_user_authenticated' ) && auth_is_user_authenticated() ) {
             $t_maps = $this->build_maps( $this->applicable_mappings(
                 auth_get_current_user_id(), $this->current_page_project_id() ) );
@@ -104,7 +113,8 @@ class StatusMapperPlugin extends MantisPlugin {
 
         $t_label_map = $t_maps['labels'];
         $t_color_map = $t_maps['colors'];
-        if ( empty( $t_label_map ) && empty( $t_color_map ) ) {
+        $t_class_map = $t_maps['classes'];
+        if ( empty( $t_label_map ) && empty( $t_color_map ) && empty( $t_class_map ) ) {
             return $p_output;
         }
 
@@ -120,6 +130,19 @@ class StatusMapperPlugin extends MantisPlugin {
         }
         if ( !empty( $t_color_map ) ) {
             $t_html = $this->replace_colors( $t_html, $t_color_map );
+        }
+        if ( !empty( $t_class_map ) && $t_html !== null ) {
+            $t_classes = preg_replace_callback(
+                '~\bstatus-(\d+)-(fg|bg|color)\b~',
+                function ( $m ) use ( $t_class_map ) {
+                    $t_value = (int) $m[1];
+                    return 'status-' . ( isset( $t_class_map[ $t_value ] ) ? $t_class_map[ $t_value ] : $t_value ) . '-' . $m[2];
+                },
+                $t_html
+            );
+            if ( $t_classes !== null ) {
+                $t_html = $t_classes;
+            }
         }
 
         // A failed regex (e.g. pcre.backtrack_limit on a very large page) returns null:
@@ -196,8 +219,11 @@ class StatusMapperPlugin extends MantisPlugin {
     private function build_maps( array $p_mappings ) {
         $t_label_map = array();
         $t_color_map = array();
+        $t_class_map = array();
         foreach ( $p_mappings as $t_int => $t_mapping ) {
             $t_ext = $t_mapping['external_status'];
+            // MantisBT 2.x colors statuses with CSS classes (status-65-fg, status-65-bg, status-65-color)
+            $t_class_map[ (int) $t_int ] = (int) $t_ext;
             $t_int_label = get_enum_element( 'status', $t_int );
             $t_ext_label = get_enum_element( 'status', $t_ext );
 
@@ -215,7 +241,7 @@ class StatusMapperPlugin extends MantisPlugin {
                 }
             }
         }
-        return array( 'labels' => $t_label_map, 'colors' => $t_color_map );
+        return array( 'labels' => $t_label_map, 'colors' => $t_color_map, 'classes' => $t_class_map );
     }
 
     /** Project of the current page: the bug's project on bug pages, otherwise the selected project. */
@@ -547,6 +573,9 @@ class StatusMapperPlugin extends MantisPlugin {
      * This endpoint returns statuses as the web page shows them, for API clients.
      */
     public function rest_routes( $p_event_name, $p_event_args ) {
+        if ( !function_exists( 'plugin_route_group' ) ) {
+            return;
+        }
         $t_app    = $p_event_args['app'];
         $t_plugin = $this;
         $t_app->add( array( $t_plugin, 'rest_middleware' ) );
