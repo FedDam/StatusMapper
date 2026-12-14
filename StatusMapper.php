@@ -83,8 +83,10 @@ class StatusMapperPlugin extends MantisPlugin {
     // =========================================================================
 
     public function process_buffered_output( $p_output ) {
-        // Downloads, JSON, CSV, RSS...: never buffered-rewrite anything that is not an HTML page.
-        if ( !$this->is_html_response() || $p_output === '' ) {
+        // Ticket exports carry the status column: only the labels are replaced there.
+        // Anything else that is not an HTML page (downloads, JSON, RSS...) is left untouched.
+        $t_is_export = $this->is_ticket_export();
+        if ( $p_output === '' || ( !$t_is_export && !$this->is_html_response() ) ) {
             return $p_output;
         }
 
@@ -100,6 +102,10 @@ class StatusMapperPlugin extends MantisPlugin {
         $t_color_map = $t_maps['colors'];
         if ( empty( $t_label_map ) && empty( $t_color_map ) ) {
             return $p_output;
+        }
+
+        if ( $t_is_export ) {
+            return empty( $t_label_map ) ? $p_output : strtr( $p_output, $t_label_map );
         }
 
         $t_html = $p_output;
@@ -219,6 +225,12 @@ class StatusMapperPlugin extends MantisPlugin {
             }
         }
         return $t_min;
+    }
+
+    /** CSV and Excel exports of the ticket list (not attachments, which may also be text/csv). */
+    private function is_ticket_export() {
+        $t_script = isset( $_SERVER['SCRIPT_NAME'] ) ? basename( $_SERVER['SCRIPT_NAME'] ) : '';
+        return in_array( $t_script, array( 'csv_export.php', 'excel_xml_export.php' ), true );
     }
 
     private function is_html_response() {

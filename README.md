@@ -46,7 +46,7 @@ del progetto vince su quella di tutti i progetti. La pagina di configurazione ri
 ## Cosa fa e cosa non copre
 
 - Pagine web: sostituisce nomi e colori degli stati interni, toglie dalle tendine degli stati le voci interne e dallo
-  storico le righe con stati interni. Tocca solo le risposte HTML (non download, JSON, CSV, RSS) e non i campi dei
+  storico le righe con stati interni. Tocca solo le risposte HTML e le esportazioni CSV/Excel dell'elenco ticket (dove cambia solo i nomi), non allegati, JSON e RSS e non i campi dei
   moduli (`<textarea>`, `<input>`), così modificare un testo non salva il nome esterno al posto dell'originale.
 - Mail: sopprime la mail di cambio stato verso un ticket in stato interno agli utenti sotto la soglia.
 - Non copre: le risposte dell'API REST di Mantis (es. `GET /api/rest/issues/{id}` restituisce lo stato interno), il
