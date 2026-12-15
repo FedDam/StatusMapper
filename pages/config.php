@@ -55,6 +55,19 @@ foreach ( $t_rows as $t_row ) {
     }
 }
 
+# Colors of every status, for the example and the preview (drawn by the script).
+$t_pills = array();
+foreach ( $t_status_labels as $t_val => $t_label ) {
+    $t_bg = statusmapper_hex( get_status_color( $t_val, null, ALL_PROJECTS ) );
+    $t_hex = ltrim( $t_bg, '#' );
+    $t_luma = 0.299 * hexdec( substr( $t_hex, 0, 2 ) ) + 0.587 * hexdec( substr( $t_hex, 2, 2 ) ) + 0.114 * hexdec( substr( $t_hex, 4, 2 ) );
+    $t_pills[ $t_val ] = array( 'l' => $t_label, 'bg' => $t_bg, 'fg' => $t_luma > 150 ? '#222' : '#fff' );
+}
+$t_rows_js = array();
+foreach ( $t_rows as $t_row ) {
+    $t_rows_js[] = array( 'p' => (int) $t_row['project_id'], 'i' => (int) $t_row['internal_status'], 'e' => (int) $t_row['external_status'], 't' => (int) $t_row['threshold'] );
+}
+
 $t_form = $t_edit_row !== null ? $t_edit_row
     : array( 'id' => 0, 'project_id' => 0, 'internal_status' => key( $t_status_enum ), 'external_status' => key( $t_status_enum ), 'threshold' => REPORTER );
 
@@ -84,7 +97,7 @@ print_manage_menu( 'manage_plugin_page.php' );
             <h4 class="widget-title lighter"><?php echo plugin_lang_get( 'mappings_title' ) ?></h4>
         </div>
         <div class="widget-body">
-            <div class="widget-toolbox padding-8 clearfix"><a class="btn btn-info btn-white btn-round btn-sm" href="<?php echo string_attribute( plugin_page( 'preview' ) ) ?>"><?php echo plugin_lang_get( 'preview_link' ) ?></a>
+            <div class="widget-toolbox padding-8 clearfix"><button type="button" class="btn btn-info btn-white btn-round btn-sm sm-open-preview"><?php echo plugin_lang_get( 'preview_link' ) ?></button>
                 <button type="button" class="btn btn-success btn-white btn-round btn-sm sm-open-modal"><?php echo plugin_lang_get( 'add_mapping_title' ) ?></button></div>
             <div class="widget-main no-padding">
             <table class="table table-condensed table-hover sm-table">
@@ -125,6 +138,7 @@ print_manage_menu( 'manage_plugin_page.php' );
     </div>
 
     <!-- New / edit mapping: a modal. It opens by itself when editing, or when an error comes back. -->
+    <div id="sm-data" style="display:none" data-statuses="<?php echo string_attribute( json_encode( $t_pills ) ) ?>"></div>
     <div class="modal fade" id="sm-modal" tabindex="-1" role="dialog" data-open="<?php echo ( $t_edit_row || $t_err !== '' ) ? '1' : '0' ?>"
          data-reload="<?php echo ( $t_edit_row || $t_err !== '' ) ? '1' : '0' ?>" data-base="<?php echo string_attribute( $t_page ) ?>">
         <div class="modal-dialog" role="document"><div class="modal-content">
@@ -138,32 +152,43 @@ print_manage_menu( 'manage_plugin_page.php' );
                 <?php echo form_security_field( $t_edit_row ? 'plugin_StatusMapper_update' : 'plugin_StatusMapper_add' ) ?>
                 <input type="hidden" name="action" value="<?php echo $t_edit_row ? 'update' : 'add' ?>">
                 <input type="hidden" name="mapping_id" value="<?php echo (int) $t_form['id'] ?>">
-                <div class="sm-line"><span><?php echo plugin_lang_get( 's_in' ) ?></span>
+                <div class="sm-step">
+                    <label class="sm-label"><?php echo plugin_lang_get( 'q_which' ) ?></label>
+                    <div class="sm-pair">
+                        <select name="internal_status" class="form-control input-sm sm-from">
+                            <?php foreach ( $t_status_labels as $t_val => $t_label ): ?>
+                                <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === (int) $t_form['internal_status'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
+                            <?php endforeach ?>
+                        </select>
+                        <span class="sm-arrow-big">→</span>
+                        <select name="external_status" class="form-control input-sm sm-to">
+                            <?php foreach ( $t_status_labels as $t_val => $t_label ): ?>
+                                <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === (int) $t_form['external_status'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
+                            <?php endforeach ?>
+                        </select>
+                    </div>
+                    <div class="sm-example"><span class="sm-muted"><?php echo plugin_lang_get( 'example' ) ?></span>
+                        <span class="sm-ex-from"></span> <span class="sm-arrow">→</span> <span class="sm-ex-to"></span></div>
+                </div>
+                <div class="sm-step">
+                    <label class="sm-label"><?php echo plugin_lang_get( 'q_who' ) ?></label>
+                    <select name="threshold" class="form-control input-sm">
+                        <?php foreach ( $t_access_levels as $t_val => $t_label ): ?>
+                            <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === (int) $t_form['threshold'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
+                        <?php endforeach ?>
+                    </select>
+                    <div class="sm-muted"><?php echo plugin_lang_get( 'help_who' ) ?></div>
+                </div>
+                <div class="sm-step">
+                    <label class="sm-label"><?php echo plugin_lang_get( 'q_where' ) ?></label>
                     <select name="project_id" class="form-control input-sm">
                         <option value="0"><?php echo plugin_lang_get( 'all_projects' ) ?></option>
                         <?php foreach ( $t_projects as $t_proj ): ?>
                             <option value="<?php echo (int) $t_proj['id'] ?>" <?php echo (int) $t_proj['id'] === (int) $t_form['project_id'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_proj['name'] ) ?></option>
                         <?php endforeach ?>
-                    </select></div>
-                <div class="sm-line"><span><?php echo plugin_lang_get( 's_users' ) ?></span>
-                    <select name="threshold" class="form-control input-sm">
-                        <?php foreach ( $t_access_levels as $t_val => $t_label ): ?>
-                            <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === (int) $t_form['threshold'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
-                        <?php endforeach ?>
-                    </select></div>
-                <div class="sm-line"><span><?php echo plugin_lang_get( 's_see' ) ?></span>
-                    <select name="internal_status" class="form-control input-sm">
-                        <?php foreach ( $t_status_labels as $t_val => $t_label ): ?>
-                            <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === (int) $t_form['internal_status'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
-                        <?php endforeach ?>
-                    </select></div>
-                <div class="sm-line"><span><?php echo plugin_lang_get( 's_as' ) ?></span>
-                    <select name="external_status" class="form-control input-sm">
-                        <?php foreach ( $t_status_labels as $t_val => $t_label ): ?>
-                            <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === (int) $t_form['external_status'] ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
-                        <?php endforeach ?>
-                    </select></div>
-                <div class="sm-muted"><?php echo plugin_lang_get( 'help_threshold' ) ?></div>
+                    </select>
+                    <div class="sm-muted"><?php echo plugin_lang_get( 'help_where' ) ?></div>
+                </div>
                 <div class="sm-buttons">
                     <input type="submit" class="btn btn-primary btn-white btn-round btn-sm" value="<?php echo plugin_lang_get( $t_edit_row ? 'save_mapping' : 'add_mapping' ) ?>">
                     <?php if ( $t_edit_row ): ?><a href="<?php echo string_attribute( $t_page ) ?>" class="btn btn-default btn-white btn-round btn-sm"><?php echo plugin_lang_get( 'cancel' ) ?></a><?php endif ?>
@@ -171,6 +196,41 @@ print_manage_menu( 'manage_plugin_page.php' );
             </form>
         </div></div>
     </div>
+        </div></div>
+    </div>
+    <!-- Preview: what a user of a given level sees on a project (computed on the page, no reload) -->
+    <div class="modal fade" id="sm-preview-modal" tabindex="-1" role="dialog" data-rows="<?php echo string_attribute( json_encode( $t_rows_js ) ) ?>">
+        <div class="modal-dialog" role="document"><div class="modal-content">
+            <button type="button" class="close sm-close-modal" aria-label="Close">&times;</button>
+            <div class="widget-box widget-color-blue2">
+                <div class="widget-header widget-header-small">
+                    <h4 class="widget-title lighter"><?php echo plugin_lang_get( 'preview_title' ) ?></h4>
+                </div>
+                <div class="widget-body"><div class="widget-main">
+                    <div class="sm-step">
+                        <label class="sm-label"><?php echo plugin_lang_get( 'q_who_prev' ) ?></label>
+                        <select class="form-control input-sm sm-prev-level">
+                            <?php foreach ( $t_access_levels as $t_val => $t_label ): ?>
+                                <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === REPORTER ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
+                            <?php endforeach ?>
+                        </select>
+                    </div>
+                    <div class="sm-step">
+                        <label class="sm-label"><?php echo plugin_lang_get( 'q_where_prev' ) ?></label>
+                        <select class="form-control input-sm sm-prev-project">
+                            <option value="0"><?php echo plugin_lang_get( 'all_projects' ) ?></option>
+                            <?php foreach ( $t_projects as $t_proj ): ?>
+                                <option value="<?php echo (int) $t_proj['id'] ?>"><?php echo string_html_specialchars( $t_proj['name'] ) ?></option>
+                            <?php endforeach ?>
+                        </select>
+                    </div>
+                    <table class="table table-condensed sm-preview">
+                        <thead><tr><th><?php echo plugin_lang_get( 'p_real' ) ?></th><th><?php echo plugin_lang_get( 'p_seen' ) ?></th></tr></thead>
+                        <tbody class="sm-prev-body" data-same="<?php echo string_attribute( plugin_lang_get( 'p_same' ) ) ?>"></tbody>
+                    </table>
+                    <div class="sm-buttons"><button type="button" class="btn btn-default btn-white btn-round btn-sm sm-close-modal"><?php echo plugin_lang_get( 'close' ) ?></button></div>
+                </div></div>
+            </div>
         </div></div>
     </div>
 </div>

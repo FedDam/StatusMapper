@@ -22,3 +22,14 @@
 .widget-body > .widget-toolbox .btn { margin-right: 6px; }
 .widget-body > .widget-toolbox, .sm-buttons { text-align: right; }
 .widget-body > .widget-toolbox .btn { margin-right: 0; margin-left: 6px; }
+.sm-step { margin-bottom: 16px; }
+.sm-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.sm-pair { display: flex; align-items: center; gap: 8px; }
+.sm-pair select { flex: 1; width: auto; }
+.sm-arrow-big { font-size: 20px; color: #888; }
+.sm-example { margin-top: 8px; padding: 8px; background: #f7f7f7; border-radius: 4px; }
+#sm-modal .sm-step select, #sm-preview-modal .sm-step select { width: 100%; max-width: none; }
+#sm-preview-modal .modal-content { position: relative; }
+#sm-preview-modal .sm-close-modal.close { position: absolute; right: 12px; top: 6px; z-index: 5; font-size: 26px; background: transparent; border: 0; color: #fff; opacity: .9; cursor: pointer; }
+#sm-preview-modal .widget-box { margin: 0; }
+#sm-preview-modal { overflow-y: auto; }
