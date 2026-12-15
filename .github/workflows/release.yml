@@ -38,11 +38,16 @@ jobs:
           awk -v v="$TAG" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
           test -s notes.md || { echo "No CHANGELOG.md section for $TAG" >&2; exit 1; }
 
-      - name: Publish release
+      - name: Publish release (create it, or refresh the files of an existing one)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           PLUGIN="${GITHUB_REPOSITORY#*/}"
           TAG="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "$PLUGIN-$TAG.zip" "$PLUGIN.zip" \
-            --title "$PLUGIN $TAG" --notes-file notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$PLUGIN-$TAG.zip" "$PLUGIN.zip" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$PLUGIN $TAG" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "$PLUGIN-$TAG.zip" "$PLUGIN.zip" \
+              --title "$PLUGIN $TAG" --notes-file notes.md
+          fi
