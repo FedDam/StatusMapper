@@ -105,7 +105,7 @@ class StatusMapperPlugin extends MantisPlugin {
         }
 
         plugin_push_current( 'StatusMapper' );
-        $t_maps = array( 'labels' => array(), 'colors' => array(), 'classes' => array() );
+        $t_maps = array( 'labels' => array(), 'colors' => array(), 'classes' => array(), 'all_labels' => array() );
         if ( function_exists( 'auth_is_user_authenticated' ) && auth_is_user_authenticated() ) {
             $t_maps = $this->build_maps( $this->applicable_mappings(
                 auth_get_current_user_id(), $this->current_page_project_id() ) );
@@ -120,12 +120,19 @@ class StatusMapperPlugin extends MantisPlugin {
         }
 
         if ( $t_is_export ) {
-            return empty( $t_label_map ) ? $p_output : strtr( $p_output, $t_label_map );
+            return empty( $t_label_map ) ? $p_output : $this->replace_export_labels( $p_output, $t_label_map );
         }
 
+        // Text written by users (summary, description, notes, custom fields...) must stay as written:
+        // it is set aside while the labels are replaced and put back at the end.
+        $t_store = array();
         $t_html = $p_output;
         if ( !empty( $t_label_map ) ) {
-            $t_html = $this->strip_history_rows( $t_html, $t_label_map );
+            $t_html = $this->mask_user_text( $t_html, $t_store );
+            if ( $t_html === null ) {
+                return $p_output;
+            }
+            $t_html = $this->strip_history_rows( $t_html, $t_label_map, $t_maps['all_labels'], $t_store );
             $t_html = $this->strip_select_options( $t_html, $t_label_map );
             $t_html = $this->replace_labels( $t_html, $t_label_map );
         }
@@ -148,7 +155,10 @@ class StatusMapperPlugin extends MantisPlugin {
 
         // A failed regex (e.g. pcre.backtrack_limit on a very large page) returns null:
         // better the original page than a blank one.
-        return ( $t_html === null || $t_html === '' ) ? $p_output : $t_html;
+        if ( $t_html === null || $t_html === '' ) {
+            return $p_output;
+        }
+        return empty( $t_store ) ? $t_html : strtr( $t_html, $t_store );
     }
 
     // =========================================================================
@@ -242,7 +252,14 @@ class StatusMapperPlugin extends MantisPlugin {
                 }
             }
         }
-        return array( 'labels' => $t_label_map, 'colors' => $t_color_map, 'classes' => $t_class_map );
+        $t_all = array();
+        foreach ( MantisEnum::getValues( config_get( 'status_enum_string' ) ) as $t_value ) {
+            $t_label = get_enum_element( 'status', $t_value );
+            if ( strpos( $t_label, '@' ) === false ) {
+                $t_all[ $t_label ] = true;
+            }
+        }
+        return array( 'labels' => $t_label_map, 'colors' => $t_color_map, 'classes' => $t_class_map, 'all_labels' => $t_all );
     }
 
     /** Project of the current page: the bug's project on bug pages, otherwise the selected project. */
@@ -301,14 +318,73 @@ class StatusMapperPlugin extends MantisPlugin {
     }
 
     /**
-     * Removes entire history <tr> rows whose change column contains an internal label.
-     * History rows: 3 cells (date, user, field-name) + 1 plain-text change cell ("old =&gt; new").
+     * Sets aside the text users write, so that a status name inside a summary, a description, a note or a custom
+     * field is never rewritten: cells of the ticket page and of the lists (all but the status one), the page
+     * title and the summary part of "[status] summary" tooltips. Returns null if a regular expression fails.
      */
-    private function strip_history_rows( $p_html, array $p_label_map ) {
-        $t_result = preg_replace(
-            '~<tr>(?:\s*<td[^>]*>.*?</td>){3}\s*<td[^>]*>[^<]*(?:' . $this->labels_alternation( $p_label_map )
-            . ')[^<]*</td>\s*</tr>~si',
-            '',
+    private function mask_user_text( $p_html, array &$p_store ) {
+        $t_n = 0;
+        $t_mask = function ( $p_text ) use ( &$p_store, &$t_n ) {
+            $t_key = "\x01SM" . ( $t_n++ ) . "\x01";
+            $p_store[ $t_key ] = $p_text;
+            return $t_key;
+        };
+        $t_html = preg_replace_callback(
+            '~(<td\b[^>]*\bclass="[^"]*\b(?:(?:column|bug)-(?!status\b)[\w-]+|bugnote-[\w-]+)\b[^"]*"[^>]*>)(.*?)(</td>)~si',
+            function ( $m ) use ( $t_mask ) { return $m[1] . $t_mask( $m[2] ) . $m[3]; },
+            $p_html
+        );
+        if ( $t_html === null ) {
+            return null;
+        }
+        $t_html = preg_replace_callback(
+            '~(<title>)(.*?)(</title>)~si',
+            function ( $m ) use ( $t_mask ) { return $m[1] . $t_mask( $m[2] ) . $m[3]; },
+            $t_html
+        );
+        if ( $t_html === null ) {
+            return null;
+        }
+        // Tooltips of the form title="[status] summary": the status stays, the summary is protected.
+        return preg_replace_callback(
+            '~(\btitle="\[[^\]"]*\] )([^"]*)(")~',
+            function ( $m ) use ( $t_mask ) { return $m[1] . $t_mask( $m[2] ) . $m[3]; },
+            $t_html
+        );
+    }
+
+    /**
+     * History rows: a row whose change cell is only status names ("old => new") and mentions an internal status
+     * is removed; the change cell of any other field (summary, description...) is user text and is protected.
+     * History rows: 3 cells (date, user, field-name) + 1 change cell.
+     */
+    private function strip_history_rows( $p_html, array $p_label_map, array $p_all_labels, array &$p_store ) {
+        $t_n = count( $p_store ) + 100000;
+        $t_result = preg_replace_callback(
+            '~<tr>(?:\s*<td[^>]*>(?:(?!</?tr\b).)*?</td>){3}\s*<td[^>]*>([^<]*)</td>\s*</tr>~si',
+            function ( $m ) use ( $p_label_map, $p_all_labels, &$p_store, &$t_n ) {
+                $t_text = html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' );
+                $t_parts = array_map( 'trim', explode( '=>', $t_text ) );
+                $t_only_status = count( $t_parts ) <= 2;
+                $t_mentions = false;
+                foreach ( $t_parts as $t_part ) {
+                    if ( !isset( $p_all_labels[ $t_part ] ) ) {
+                        $t_only_status = false;
+                    }
+                    if ( isset( $p_label_map[ $t_part ] ) ) {
+                        $t_mentions = true;
+                    }
+                }
+                if ( $t_only_status && $t_mentions ) {
+                    return '';
+                }
+                if ( $t_only_status ) {
+                    return $m[0];
+                }
+                $t_key = "\x01SM" . ( $t_n++ ) . "\x01";
+                $p_store[ $t_key ] = $m[1];
+                return str_replace( $m[1] . '</td>', $t_key . '</td>', $m[0] );
+            },
             $p_html
         );
         return $t_result === null ? $p_html : $t_result;
@@ -321,6 +397,39 @@ class StatusMapperPlugin extends MantisPlugin {
             $p_html
         );
         return $t_result === null ? $p_html : $t_result;
+    }
+
+    /**
+     * CSV and Excel exports: a name is replaced only when it is the whole content of a cell, so that the summary,
+     * the description or the notes of a ticket are never touched.
+     */
+    private function replace_export_labels( $p_output, array $p_label_map ) {
+        $t_sep = preg_quote( (string) config_get( 'csv_separator', ',' ), '~' );
+        // one pass over all names (no chained replacements), longest first
+        $t_names = array_keys( $p_label_map );
+        usort( $t_names, function ( $a, $b ) { return strlen( $b ) - strlen( $a ); } );
+
+        $t_alt = implode( '|', array_map( function ( $n ) { return preg_quote( $n, '~' ); }, $t_names ) );
+        $t_new = preg_replace_callback(
+            '~(?<=^|' . $t_sep . ')(")?(' . $t_alt . ')(?(1)"|)(?=' . $t_sep . '|\r?$)~m',
+            function ( $m ) use ( $p_label_map ) { return $m[1] . $p_label_map[ $m[2] ] . $m[1]; },
+            $p_output
+        );
+        if ( $t_new !== null ) {
+            $p_output = $t_new;
+        }
+
+        $t_xml_map = array();
+        foreach ( $p_label_map as $t_from => $t_to ) {
+            $t_xml_map[ htmlspecialchars( $t_from, ENT_QUOTES | ENT_XML1, 'UTF-8' ) ] = htmlspecialchars( $t_to, ENT_QUOTES | ENT_XML1, 'UTF-8' );
+        }
+        $t_alt = implode( '|', array_map( function ( $n ) { return preg_quote( $n, '~' ); }, array_keys( $t_xml_map ) ) );
+        $t_new = preg_replace_callback(
+            '~(<Data\b[^>]*>)(' . $t_alt . ')(</Data>)~',
+            function ( $m ) use ( $t_xml_map ) { return $m[1] . $t_xml_map[ $m[2] ] . $m[3]; },
+            $p_output
+        );
+        return $t_new === null ? $p_output : $t_new;
     }
 
     private function replace_colors( $p_html, array $p_color_map ) {

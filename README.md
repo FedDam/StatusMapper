@@ -31,7 +31,7 @@ Each mapping reads as a sentence: *in project X, users up to level Y see status 
 
 | Where | Behaviour |
 |---|---|
-| Web pages | Internal status names and colors (MantisBT 2.x CSS classes and legacy `bgcolor`) are replaced; internal statuses are removed from status drop-downs and history rows. Form fields (`<textarea>`, `<input>`) are never changed. |
+| Web pages | Internal status names and colors (MantisBT 2.x CSS classes and legacy `bgcolor`) are replaced; internal statuses are removed from status drop-downs and history rows. Text written by users (summary, description, notes, custom fields) and form fields (`<textarea>`, `<input>`) are never changed. |
 | CSV / Excel export | Status names are replaced. |
 | REST API (2.1+) | Status objects in JSON responses (issues, lists, history) are replaced for the requesting user. |
 | Status-change email | Not sent when the status the user sees does not change (e.g. two internal statuses mapped to the same external one). |

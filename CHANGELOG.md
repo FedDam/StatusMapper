@@ -13,7 +13,8 @@ First public release.
   A project mapping applies only to that project; for the same internal status it wins over the "All projects" one.
 - Web pages show the external status (name and color, also through MantisBT 2.x CSS classes), hide internal
   statuses from status drop-downs and history. Only HTML responses and issue exports are rewritten; downloads,
-  JSON and RSS are left untouched, and form fields are never rewritten.
+  JSON and RSS are left untouched. Text written by users (summary, description, notes, custom fields, page title,
+  history of other fields) and form fields are never rewritten; in CSV and Excel exports only whole status cells are.
 - REST API endpoint `GET /api/rest/plugins/StatusMapper/statuses`: statuses as the web page shows them
   (label, color, workflow transitions, mapping). Returns 403 to users subject to a mapping.
 - REST API responses (issues, lists, history) show the external status to users below the threshold (MantisBT 2.1+).
