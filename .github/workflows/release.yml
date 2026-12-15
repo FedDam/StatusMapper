@@ -1,0 +1,48 @@
+name: Release
+
+# Pushing a tag such as v1.0.1 builds the installable zip and publishes a GitHub release
+# with the notes of that version taken from CHANGELOG.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          PLUGIN="${GITHUB_REPOSITORY#*/}"
+          TAG="${GITHUB_REF_NAME#v}"
+          FILE_VERSION=$(grep -oP "\\\$this->version\s*=\s*'\K[^']+" "$PLUGIN.php")
+          if [ "$FILE_VERSION" != "$TAG" ]; then
+            echo "Tag $TAG does not match version $FILE_VERSION in $PLUGIN.php" >&2
+            exit 1
+          fi
+          if ! grep -q "^Version: $TAG #" version.txt; then
+            echo "version.txt does not say Version: $TAG #" >&2
+            exit 1
+          fi
+
+      - name: Build zip and notes
+        run: |
+          PLUGIN="${GITHUB_REPOSITORY#*/}"
+          TAG="${GITHUB_REF_NAME#v}"
+          git archive --format=zip --prefix="$PLUGIN/" -o "$PLUGIN-$TAG.zip" HEAD
+          cp "$PLUGIN-$TAG.zip" "$PLUGIN.zip"   # fixed name, for .../releases/latest/download/$PLUGIN.zip
+          awk -v v="$TAG" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No CHANGELOG.md section for $TAG" >&2; exit 1; }
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PLUGIN="${GITHUB_REPOSITORY#*/}"
+          TAG="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "$PLUGIN-$TAG.zip" "$PLUGIN.zip" \
+            --title "$PLUGIN $TAG" --notes-file notes.md

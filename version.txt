@@ -1,0 +1,3 @@
+Version: 1.0.0 #
+Devurl: https://github.com/FedDam/StatusMapper/blob/main/version.txt #
+Location: https://github.com/FedDam/StatusMapper/releases/latest/download/StatusMapper.zip #
