@@ -6,44 +6,7 @@ access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
 $t_page = plugin_page( 'config', true );
 
-function statusmapper_hex( $p_color ) {
-    if ( preg_match( '/^#[0-9a-fA-F]{6}$/', $p_color ) ) {
-        return strtolower( $p_color );
-    }
-    if ( preg_match( '/^#([0-9a-fA-F])([0-9a-fA-F])([0-9a-fA-F])$/', $p_color, $m ) ) {
-        return strtolower( '#' . $m[1] . $m[1] . $m[2] . $m[2] . $m[3] . $m[3] );
-    }
-    return '#eeeeee';
-}
-
-/** A status drawn as a pill in its own color. */
-function statusmapper_pill( $p_value, $p_project_id = ALL_PROJECTS ) {
-    $t_bg = statusmapper_hex( get_status_color( $p_value, null, $p_project_id ) );
-    $t_hex = ltrim( $t_bg, '#' );
-    $t_luma = 0.299 * hexdec( substr( $t_hex, 0, 2 ) ) + 0.587 * hexdec( substr( $t_hex, 2, 2 ) ) + 0.114 * hexdec( substr( $t_hex, 4, 2 ) );
-    return '<span class="sm-pill" style="background:' . $t_bg . ';color:' . ( $t_luma > 150 ? '#222' : '#fff' ) . '">'
-        . string_html_specialchars( get_enum_element( 'status', $p_value, null, $p_project_id ) ) . '</span>';
-}
-
-function statusmapper_project_name( $p_project_id ) {
-    return (int) $p_project_id === 0 ? plugin_lang_get( 'all_projects' ) : project_get_name( $p_project_id, false );
-}
-
-/** Mapping that applies to a user of level $p_level on project $p_project_id: project row wins over "all projects". */
-function statusmapper_effective( array $p_rows, $p_project_id, $p_level ) {
-    $t_map = array();
-    foreach ( array( (int) $p_project_id, 0 ) as $t_pid ) {
-        foreach ( $p_rows as $t_row ) {
-            $t_int = (int) $t_row['internal_status'];
-            if ( (int) $t_row['project_id'] !== $t_pid || isset( $t_map[ $t_int ] ) ) {
-                continue;
-            }
-            # The most specific row decides, even when its threshold excludes this level.
-            $t_map[ $t_int ] = $p_level <= (int) $t_row['threshold'] ? (int) $t_row['external_status'] : null;
-        }
-    }
-    return array_filter( $t_map, function ( $v ) { return $v !== null; } );
-}
+require_once dirname( __DIR__ ) . '/core/config_helpers.php';
 
 // Only known messages: the parameters come from the URL.
 $t_err = gpc_get_string( 'err', '' );
@@ -92,11 +55,6 @@ foreach ( $t_rows as $t_row ) {
     }
 }
 
-# Preview
-$t_preview_project = gpc_get_int( 'preview_project', 0 );
-$t_preview_level   = gpc_get_int( 'preview_level', REPORTER );
-$t_preview         = statusmapper_effective( $t_rows, $t_preview_project, $t_preview_level );
-
 $t_form = $t_edit_row !== null ? $t_edit_row
     : array( 'id' => 0, 'project_id' => 0, 'internal_status' => key( $t_status_enum ), 'external_status' => key( $t_status_enum ), 'threshold' => REPORTER );
 
@@ -104,7 +62,7 @@ layout_page_header( plugin_lang_get( 'plugin_name' ) );
 layout_page_begin();
 print_manage_menu( 'manage_plugin_page.php' );
 ?>
-<link rel="stylesheet" href="<?php echo string_attribute( plugin_file( 'statusmapper.css' ) ) ?>">
+<link rel="stylesheet" href="<?php echo string_attribute( plugin_file( 'statusmapper.css' ) . '&v=' . filemtime( dirname( __DIR__ ) . '/files/statusmapper.css' ) ) ?>">
 
 <div class="col-md-12 col-xs-12">
 
@@ -124,6 +82,10 @@ print_manage_menu( 'manage_plugin_page.php' );
     <div class="widget-box widget-color-blue2">
         <div class="widget-header widget-header-small">
             <h4 class="widget-title lighter"><?php echo plugin_lang_get( 'mappings_title' ) ?></h4>
+            <div class="widget-toolbar no-border">
+                <a class="btn btn-xs btn-white btn-info" href="<?php echo string_attribute( plugin_page( 'preview' ) ) ?>"><?php echo plugin_lang_get( 'preview_link' ) ?></a>
+                <button type="button" class="btn btn-xs btn-white btn-success sm-open-modal"><?php echo plugin_lang_get( 'add_mapping_title' ) ?></button>
+            </div>
         </div>
         <div class="widget-body"><div class="widget-main no-padding">
             <table class="table table-condensed table-hover sm-table">
@@ -163,10 +125,11 @@ print_manage_menu( 'manage_plugin_page.php' );
         </div></div>
     </div>
 
-    <div class="row">
-    <!-- New / edit mapping, as a sentence -->
-    <div class="col-md-6 col-xs-12">
-    <div class="space-10"></div>
+    <!-- New / edit mapping: a modal. It opens by itself when editing, or when an error comes back. -->
+    <div class="modal fade" id="sm-modal" tabindex="-1" role="dialog" data-open="<?php echo ( $t_edit_row || $t_err !== '' ) ? '1' : '0' ?>"
+         data-reload="<?php echo ( $t_edit_row || $t_err !== '' ) ? '1' : '0' ?>" data-base="<?php echo string_attribute( $t_page ) ?>">
+        <div class="modal-dialog" role="document"><div class="modal-content">
+            <button type="button" class="close sm-close-modal" aria-label="Close">&times;</button>
     <div class="widget-box <?php echo $t_edit_row ? 'widget-color-orange' : 'widget-color-green' ?>">
         <div class="widget-header widget-header-small">
             <h4 class="widget-title lighter"><?php echo plugin_lang_get( $t_edit_row ? 'edit_mapping_title' : 'add_mapping_title' ) ?></h4>
@@ -209,49 +172,9 @@ print_manage_menu( 'manage_plugin_page.php' );
             </form>
         </div></div>
     </div>
-    </div>
-
-    <!-- Preview: what a user of a given level sees on a project -->
-    <div class="col-md-6 col-xs-12">
-    <div class="space-10"></div>
-    <div class="widget-box widget-color-blue2">
-        <div class="widget-header widget-header-small">
-            <h4 class="widget-title lighter"><?php echo plugin_lang_get( 'preview_title' ) ?></h4>
-        </div>
-        <div class="widget-body"><div class="widget-main">
-            <form method="get" action="plugin.php" class="sm-sentence">
-                <input type="hidden" name="page" value="StatusMapper/config">
-                <div class="sm-line"><span><?php echo plugin_lang_get( 'p_user' ) ?></span>
-                    <select name="preview_level" class="form-control input-sm sm-autosubmit">
-                        <?php foreach ( $t_access_levels as $t_val => $t_label ): ?>
-                            <option value="<?php echo (int) $t_val ?>" <?php echo (int) $t_val === $t_preview_level ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_label ) ?></option>
-                        <?php endforeach ?>
-                    </select></div>
-                <div class="sm-line"><span><?php echo plugin_lang_get( 'p_project' ) ?></span>
-                    <select name="preview_project" class="form-control input-sm sm-autosubmit">
-                        <option value="0"><?php echo plugin_lang_get( 'all_projects' ) ?></option>
-                        <?php foreach ( $t_projects as $t_proj ): ?>
-                            <option value="<?php echo (int) $t_proj['id'] ?>" <?php echo (int) $t_proj['id'] === $t_preview_project ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_proj['name'] ) ?></option>
-                        <?php endforeach ?>
-                    </select>
-                    <noscript><input type="submit" class="btn btn-xs" value="<?php echo plugin_lang_get( 'show' ) ?>"></noscript></div>
-            </form>
-            <table class="table table-condensed sm-preview">
-                <thead><tr><th><?php echo plugin_lang_get( 'p_real' ) ?></th><th><?php echo plugin_lang_get( 'p_seen' ) ?></th></tr></thead>
-                <tbody>
-                <?php foreach ( $t_status_enum as $t_val => $t_name ): ?>
-                    <tr<?php echo isset( $t_preview[ $t_val ] ) ? ' class="sm-mapped"' : '' ?>>
-                        <td><?php echo statusmapper_pill( $t_val ) ?></td>
-                        <td><?php echo isset( $t_preview[ $t_val ] ) ? '→ ' . statusmapper_pill( $t_preview[ $t_val ] ) : '<span class="sm-muted">' . plugin_lang_get( 'p_same' ) . '</span>' ?></td>
-                    </tr>
-                <?php endforeach ?>
-                </tbody>
-            </table>
         </div></div>
     </div>
-    </div>
-    </div>
 </div>
-<script src="<?php echo string_attribute( plugin_file( 'statusmapper_config.js' ) ) ?>"></script>
+<script src="<?php echo string_attribute( plugin_file( 'statusmapper_config.js' ) . '&v=' . filemtime( dirname( __DIR__ ) . '/files/statusmapper_config.js' ) ) ?>"></script>
 
 <?php layout_page_end(); ?>

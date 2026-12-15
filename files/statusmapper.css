@@ -14,3 +14,8 @@
 .sm-buttons { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; }
 .sm-preview { margin-top: 10px; }
 .sm-preview tr.sm-mapped td { background: #fcf8e3; }
+#sm-modal .modal-content { position: relative; }
+#sm-modal .sm-close-modal { position: absolute; right: 12px; top: 6px; z-index: 5; font-size: 26px; background: transparent; border: 0; color: #fff; opacity: .9; cursor: pointer; }
+#sm-modal .widget-box { margin: 0; }
+#sm-modal { overflow-y: auto; }
+#sm-modal .sm-sentence .sm-line > span { width: 120px; }

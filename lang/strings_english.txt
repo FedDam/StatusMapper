@@ -32,3 +32,5 @@ $s_plugin_StatusMapper_msg_saved           = 'Mapping saved.';
 $s_plugin_StatusMapper_msg_deleted         = 'Mapping deleted.';
 $s_plugin_StatusMapper_duplicate_mapping   = 'A mapping for this status already exists in this project.';
 $s_plugin_StatusMapper_same_status         = 'The real and the shown status are the same: no mapping is needed.';
+$s_plugin_StatusMapper_preview_link = 'Preview';
+$s_plugin_StatusMapper_back_to_mappings = 'Back to the mappings';

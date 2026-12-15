@@ -32,3 +32,5 @@ $s_plugin_StatusMapper_msg_saved           = 'Mappatura salvata.';
 $s_plugin_StatusMapper_msg_deleted         = 'Mappatura eliminata.';
 $s_plugin_StatusMapper_duplicate_mapping   = 'Esiste già una mappatura per questo stato in questo progetto.';
 $s_plugin_StatusMapper_same_status         = 'Lo stato vero e quello mostrato sono uguali: non serve una mappatura.';
+$s_plugin_StatusMapper_preview_link = 'Anteprima';
+$s_plugin_StatusMapper_back_to_mappings = 'Torna alle mappature';
