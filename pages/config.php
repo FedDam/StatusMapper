@@ -82,12 +82,11 @@ print_manage_menu( 'manage_plugin_page.php' );
     <div class="widget-box widget-color-blue2">
         <div class="widget-header widget-header-small">
             <h4 class="widget-title lighter"><?php echo plugin_lang_get( 'mappings_title' ) ?></h4>
-            <div class="widget-toolbar no-border">
-                <a class="btn btn-xs btn-white btn-info" href="<?php echo string_attribute( plugin_page( 'preview' ) ) ?>"><?php echo plugin_lang_get( 'preview_link' ) ?></a>
-                <button type="button" class="btn btn-xs btn-white btn-success sm-open-modal"><?php echo plugin_lang_get( 'add_mapping_title' ) ?></button>
-            </div>
         </div>
-        <div class="widget-body"><div class="widget-main no-padding">
+        <div class="widget-body">
+            <div class="widget-toolbox padding-8 clearfix"><a class="btn btn-info btn-white btn-round btn-sm" href="<?php echo string_attribute( plugin_page( 'preview' ) ) ?>"><?php echo plugin_lang_get( 'preview_link' ) ?></a>
+                <button type="button" class="btn btn-success btn-white btn-round btn-sm sm-open-modal"><?php echo plugin_lang_get( 'add_mapping_title' ) ?></button></div>
+            <div class="widget-main no-padding">
             <table class="table table-condensed table-hover sm-table">
                 <tbody>
                 <?php if ( empty( $t_rows ) ): ?>
@@ -109,13 +108,13 @@ print_manage_menu( 'manage_plugin_page.php' );
                         <td class="sm-who"><?php echo sprintf( plugin_lang_get( 'to_users_up_to' ),
                             string_html_specialchars( isset( $t_access_levels[ $t_thr ] ) ? $t_access_levels[ $t_thr ] : $t_thr ) ) ?></td>
                         <td class="sm-actions">
-                            <a href="<?php echo string_attribute( $t_page . '&mapping_id=' . (int) $t_row['id'] ) ?>" class="btn btn-xs btn-white btn-primary"><?php echo plugin_lang_get( 'edit' ) ?></a>
+                            <a href="<?php echo string_attribute( $t_page . '&mapping_id=' . (int) $t_row['id'] ) ?>" class="btn btn-primary btn-white btn-round btn-xs"><?php echo plugin_lang_get( 'edit' ) ?></a>
                             <form method="post" action="<?php echo plugin_page( 'config_update' ) ?>" class="sm-inline sm-confirm"
                                   data-confirm="<?php echo string_attribute( plugin_lang_get( 'confirm_delete' ) ) ?>">
                                 <?php echo form_security_field( 'plugin_StatusMapper_delete' ) ?>
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="mapping_id" value="<?php echo (int) $t_row['id'] ?>">
-                                <button type="submit" class="btn btn-xs btn-white btn-danger"><?php echo plugin_lang_get( 'delete' ) ?></button>
+                                <button type="submit" class="btn btn-danger btn-white btn-round btn-xs"><?php echo plugin_lang_get( 'delete' ) ?></button>
                             </form>
                         </td>
                     </tr>
@@ -166,8 +165,8 @@ print_manage_menu( 'manage_plugin_page.php' );
                     </select></div>
                 <div class="sm-muted"><?php echo plugin_lang_get( 'help_threshold' ) ?></div>
                 <div class="sm-buttons">
-                    <input type="submit" class="btn btn-primary btn-sm" value="<?php echo plugin_lang_get( $t_edit_row ? 'save_mapping' : 'add_mapping' ) ?>">
-                    <?php if ( $t_edit_row ): ?><a href="<?php echo string_attribute( $t_page ) ?>" class="btn btn-default btn-sm"><?php echo plugin_lang_get( 'cancel' ) ?></a><?php endif ?>
+                    <input type="submit" class="btn btn-primary btn-white btn-round btn-sm" value="<?php echo plugin_lang_get( $t_edit_row ? 'save_mapping' : 'add_mapping' ) ?>">
+                    <?php if ( $t_edit_row ): ?><a href="<?php echo string_attribute( $t_page ) ?>" class="btn btn-default btn-white btn-round btn-sm"><?php echo plugin_lang_get( 'cancel' ) ?></a><?php endif ?>
                 </div>
             </form>
         </div></div>

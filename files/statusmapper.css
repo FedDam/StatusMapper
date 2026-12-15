@@ -19,3 +19,4 @@
 #sm-modal .widget-box { margin: 0; }
 #sm-modal { overflow-y: auto; }
 #sm-modal .sm-sentence .sm-line > span { width: 120px; }
+.widget-body > .widget-toolbox .btn { margin-right: 6px; }

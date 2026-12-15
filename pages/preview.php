@@ -34,11 +34,10 @@ print_manage_menu( 'manage_plugin_page.php' );
     <div class="widget-box widget-color-blue2">
         <div class="widget-header widget-header-small">
             <h4 class="widget-title lighter"><?php echo plugin_lang_get( 'preview_title' ) ?></h4>
-            <div class="widget-toolbar no-border">
-                <a class="btn btn-xs btn-white btn-info" href="<?php echo string_attribute( $t_page ) ?>"><?php echo plugin_lang_get( 'back_to_mappings' ) ?></a>
-            </div>
         </div>
-        <div class="widget-body"><div class="widget-main">
+        <div class="widget-body">
+            <div class="widget-toolbox padding-8 clearfix"><a class="btn btn-info btn-white btn-round btn-sm" href="<?php echo string_attribute( $t_page ) ?>"><?php echo plugin_lang_get( 'back_to_mappings' ) ?></a></div>
+            <div class="widget-main">
             <form method="get" action="plugin.php" class="sm-sentence">
                 <input type="hidden" name="page" value="StatusMapper/preview">
                 <div class="sm-line"><span><?php echo plugin_lang_get( 'p_user' ) ?></span>
@@ -54,7 +53,7 @@ print_manage_menu( 'manage_plugin_page.php' );
                             <option value="<?php echo (int) $t_proj['id'] ?>" <?php echo (int) $t_proj['id'] === $t_preview_project ? 'selected' : '' ?>><?php echo string_html_specialchars( $t_proj['name'] ) ?></option>
                         <?php endforeach ?>
                     </select>
-                    <noscript><input type="submit" class="btn btn-xs" value="<?php echo plugin_lang_get( 'show' ) ?>"></noscript></div>
+                    <noscript><input type="submit" class="btn btn-default btn-white btn-round btn-sm" value="<?php echo plugin_lang_get( 'show' ) ?>"></noscript></div>
             </form>
             <table class="table table-condensed sm-preview">
                 <thead><tr><th><?php echo plugin_lang_get( 'p_real' ) ?></th><th><?php echo plugin_lang_get( 'p_seen' ) ?></th></tr></thead>
