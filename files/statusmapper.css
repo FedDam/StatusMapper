@@ -5,7 +5,7 @@
 .sm-project { font-weight: 600; width: 22%; }
 .sm-arrow { color: #888; margin: 0 6px; font-size: 12px; }
 .sm-who { color: #555; }
-.sm-actions { text-align: left; white-space: nowrap; }
+.sm-actions { text-align: right; white-space: nowrap; }
 .sm-inline { display: inline; }
 .sm-muted { color: #888; font-size: 12px; margin-top: 3px; }
 .sm-sentence .sm-line { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -20,3 +20,5 @@
 #sm-modal { overflow-y: auto; }
 #sm-modal .sm-sentence .sm-line > span { width: 120px; }
 .widget-body > .widget-toolbox .btn { margin-right: 6px; }
+.widget-body > .widget-toolbox, .sm-buttons { text-align: right; }
+.widget-body > .widget-toolbox .btn { margin-right: 0; margin-left: 6px; }
