@@ -18,6 +18,53 @@ MantisBT 2.0.0 or later. Tested on 2.0.0, 2.28.3 and 2.29.0 (PHP 7.0 to 8.3; the
 2. Install it from *Manage → Manage Plugins*.
 3. Open its configuration page (requires `manage_plugin_threshold`, administrator by default).
 
+## Setup guide
+
+Step by step, with the screens of MantisBT 2.29.
+
+### 1. Install the plugin
+
+1. Copy the `StatusMapper` folder into the `plugins/` folder of MantisBT (or unzip the release you downloaded there).
+2. Sign in as administrator and open **Manage → Manage Plugins**. Under *Available Plugins* click **Install** in the row of **StatusMapper**.
+
+![Available plugins](docs/images/en/manage_plugins_available.png)
+
+3. The plugin now appears under *Installed Plugins*. Click its name to open its settings.
+
+![Installed plugins](docs/images/en/manage_plugins_installed.png)
+
+### 2. Create the internal statuses (optional)
+
+StatusMapper only *renames* statuses for some users. The internal statuses (for example "In review") can be created with the companion plugin [CustomStatuses](https://github.com/FedDam/CustomStatuses), or be the ones MantisBT already has.
+
+### 3. Open the settings
+
+With no mapping, everybody sees the real statuses.
+
+![Settings with no mappings](docs/images/en/sm_empty.png)
+
+### 4. Add a mapping
+
+Click **New mapping** and answer the three questions:
+
+1. **Which status do you want to change, and into what?** Pick the internal status on the left and the status people must see on the right. The example below the menus shows the result.
+2. **Who is it for?** Users up to this access level (for example *reporter*, the customers) see the new status. Users above it always see the real one.
+3. **In which projects?** *All projects*, or one project. A project mapping wins over the one for all projects.
+
+![New mapping](docs/images/en/sm_new_mapping.png)
+
+### 5. Check the list
+
+Every mapping reads as a sentence. Use **Edit** to change it or **Delete** to remove it.
+
+![List of mappings](docs/images/en/sm_list.png)
+
+### 6. Try the preview
+
+**Preview** shows, for an access level and a project, how every real status is displayed. Use it before telling anyone.
+
+![Preview](docs/images/en/sm_preview.png)
+
 ## Configuration
 
 Each mapping reads as a sentence: *in project X, users up to level Y see status B instead of status A*.

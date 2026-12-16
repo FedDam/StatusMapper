@@ -18,6 +18,53 @@ MantisBT 2.0.0 o successivo. Provato su 2.0.0, 2.28.3 e 2.29.0 (PHP da 7.0 a 8.3
 2. Installarla da *Gestione → Plugin*.
 3. Aprire la pagina di configurazione (serve `manage_plugin_threshold`, di default amministratore).
 
+## Guida passo passo
+
+Con le schermate di MantisBT 2.29.
+
+### 1. Installa il plugin
+
+1. Copia la cartella `StatusMapper` nella cartella `plugins/` di MantisBT (oppure scompatta lì la release che hai scaricato).
+2. Entra come amministratore e apri **Gestisci → Gestisci plugin**. Sotto *Plugin disponibili* premi **Installa** nella riga di **StatusMapper**.
+
+![Plugin disponibili](docs/images/it/manage_plugins_available.png)
+
+3. Il plugin compare ora tra i *Plugin installati*. Clicca sul suo nome per aprire le impostazioni.
+
+![Plugin installati](docs/images/it/manage_plugins_installed.png)
+
+### 2. Crea gli stati interni (facoltativo)
+
+StatusMapper *rinomina* gli stati solo per alcuni utenti. Gli stati interni (per esempio "In revisione") si possono creare con il plugin gemello [CustomStatuses](https://github.com/FedDam/CustomStatuses), oppure sono quelli che MantisBT ha già.
+
+### 3. Apri le impostazioni
+
+Senza mappature, tutti vedono gli stati veri.
+
+![Impostazioni senza mappature](docs/images/it/sm_empty.png)
+
+### 4. Aggiungi una mappatura
+
+Premi **Nuova mappatura** e rispondi alle tre domande:
+
+1. **Quale stato vuoi cambiare, e in cosa?** A sinistra lo stato interno, a destra quello che le persone devono vedere. L'esempio sotto i menu mostra il risultato.
+2. **Per chi vale?** Gli utenti fino a questo livello (per esempio *segnalatore*, i clienti) vedono lo stato nuovo. Chi ha un livello più alto vede sempre quello vero.
+3. **In quali progetti?** *Tutti i progetti*, oppure uno solo. La mappatura di un progetto vince su quella di tutti i progetti.
+
+![Nuova mappatura](docs/images/it/sm_new_mapping.png)
+
+### 5. Controlla l'elenco
+
+Ogni mappatura si legge come una frase. **Modifica** la cambia, **Elimina** la toglie.
+
+![Elenco delle mappature](docs/images/it/sm_list.png)
+
+### 6. Prova l'anteprima
+
+**Anteprima** mostra, per un livello e un progetto, come viene visto ogni stato vero. Usala prima di avvisare qualcuno.
+
+![Anteprima](docs/images/it/sm_preview.png)
+
 ## Configurazione
 
 Ogni mappatura si legge come una frase: *nel progetto X, gli utenti fino al livello Y vedono lo stato B al posto
